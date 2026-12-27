@@ -139,8 +139,11 @@ def api_hapus_doksli(did: str):
 
 
 @app.get("/api/cari")
-def api_cari(q: str, metode: Literal["bm25", "tfidf"] = "bm25"):
-    return mesin.cari(q[:200], metode, k=24)
+def api_cari(q: str, metode: Literal["bm25", "tfidf"] = "bm25", sinonim: bool = False):
+    try:
+        return mesin.cari(q[:200], metode, k=24, sinonim=sinonim)
+    except (ValueError, RecursionError) as e:
+        raise HTTPException(422, str(e) if isinstance(e, ValueError) else "Query Boolean terlalu rumit.")
 
 
 @app.get("/api/giphy")

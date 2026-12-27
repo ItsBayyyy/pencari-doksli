@@ -18,9 +18,35 @@ KAMUS_SLANG = {
 }
 
 
+# Kelompok kata bermakna mirip untuk query expansion.
+KELOMPOK_SINONIM = [
+    ("sedih", "nangis", "galau", "kecewa"),
+    ("santai", "santuy", "chill", "slow", "rebahan"),
+    ("kaget", "shock", "terkejut"),
+    ("ketawa", "tertawa", "ngakak"),
+    ("bingung", "pusing"),
+    ("capek", "lelah", "letih"),
+    ("kopi", "ngopi"),
+    ("cowok", "pria", "lelaki"),
+    ("bapak", "ayah"),
+    ("jahat", "licik"),
+    ("marah", "kesal", "emosi"),
+]
+
+
 @lru_cache(maxsize=50_000)
 def stem(kata):
     return _stemmer.stem(kata)
+
+
+# Disimpan dalam bentuk stem, sama seperti term di index.
+SINONIM = {}
+# Stem kadang bukan kata utuh (nangis menjadi nang), jadi kata aslinya disimpan untuk ditampilkan.
+LABEL = {stem(k): k for kelompok in KELOMPOK_SINONIM for k in reversed(kelompok)}
+for _kelompok in KELOMPOK_SINONIM:
+    _stem = list(dict.fromkeys(stem(k) for k in _kelompok))
+    for _s in _stem:
+        SINONIM[_s] = [k for k in _stem if k != _s]
 
 
 def tahapan(teks):

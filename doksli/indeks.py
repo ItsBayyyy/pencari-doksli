@@ -49,14 +49,16 @@ class InvertedIndex:
             self._norma = {d: math.sqrt(v) for d, v in kuadrat.items()}
         return self._norma
 
-    def skor_tfidf(self, q_tokens):
+    def skor_tfidf(self, q_tokens, bobot=None):
+        """bobot: {term: pengali} untuk term hasil query expansion; term lain bernilai 1."""
+        bobot = bobot or {}
         skor = defaultdict(float)
         q_kuadrat = 0.0
         for term, qf in Counter(q_tokens).items():
             if term not in self.postings:
                 continue
             idf = self.idf_tfidf(term)
-            wq = (1 + math.log(qf)) * idf
+            wq = (1 + math.log(qf)) * idf * bobot.get(term, 1)
             q_kuadrat += wq ** 2
             for doc_id, tf in self.postings[term].items():
                 skor[doc_id] += wq * (1 + math.log(tf)) * idf
@@ -65,14 +67,15 @@ class InvertedIndex:
         norma, q_norma = self.norma(), math.sqrt(q_kuadrat)
         return {d: s / (norma[d] * q_norma) for d, s in skor.items()}
 
-    def skor_bm25(self, q_tokens, k1=1.5, b=0.75):
+    def skor_bm25(self, q_tokens, bobot=None, k1=1.5, b=0.75):
+        bobot = bobot or {}
         skor = defaultdict(float)
         avgdl = self.avgdl
         for term in set(q_tokens):
             if term not in self.postings:
                 continue
             df = self.df(term)
-            idf = math.log(1 + (self.N - df + 0.5) / (df + 0.5))
+            idf = math.log(1 + (self.N - df + 0.5) / (df + 0.5)) * bobot.get(term, 1)
             for doc_id, tf in self.postings[term].items():
                 dl = self.doc_len[doc_id]
                 skor[doc_id] += idf * tf * (k1 + 1) / (tf + k1 * (1 - b + b * dl / avgdl))

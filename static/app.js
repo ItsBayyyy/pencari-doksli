@@ -11,6 +11,7 @@ const SKOR_YAKIN = 0.35;
 let doksli = [];
 let metode = "bm25";
 let tipe = "semua";
+let sinonim = false;
 
 /* ---------- Util ---------- */
 // Teks selalu masuk sebagai text node, jadi isi stiker tidak pernah dibaca sebagai HTML.
@@ -197,11 +198,29 @@ function daftarHasil(r) {
     r[jenis].length ? kisi(r[jenis], ket) : el("p", { class: "catatan" }, `Tidak ada ${jenis} yang cocok dengan pencarian ini.`)));
 }
 
-async function cariTeks(q, fokusMetode = false) {
+function ubahSinonim(aktif, q) {
+  sinonim = aktif;
+  const p = new URLSearchParams(location.search);
+  if (aktif) p.set("sinonim", "1");
+  else p.delete("sinonim");
+  history.replaceState(null, "", `/?${p}`);
+  cariTeks(q, "#pakai-sinonim");
+}
+
+function catatanQuery(r) {
+  const sinonimnya = Object.entries(r.ekspansi).map(([kata, daftar]) => `${kata} → ${daftar.join(", ")}`).join("; ");
+  return [
+    r.dikoreksi && el("p", { class: "catatan" }, "Dicari sebagai ", el("strong", {}, r.tokens_dipakai.join(" ")), ", kata terdekat yang ada di koleksi."),
+    r.boolean && el("p", { class: "catatan" }, "Dibaca sebagai ", el("strong", {}, r.boolean)),
+    r.sinonim && el("p", { class: "catatan" }, sinonimnya ? `Sinonim yang ikut dicari: ${sinonimnya}` : "Tidak ada sinonim untuk kata ini."),
+  ];
+}
+
+async function cariTeks(q, fokus) {
   const signal = mulaiCari();
   const wadah = $("hasil");
   try {
-    const r = await json(`/api/cari?${new URLSearchParams({ q, metode })}`, { signal });
+    const r = await json(`/api/cari?${new URLSearchParams({ q, metode, sinonim })}`, { signal });
     $("hal-cari").classList.add("ada-hasil");
     const n = r.doksli.length + r.stiker.length;
     const gif = el("div");
@@ -210,27 +229,33 @@ async function cariTeks(q, fokusMetode = false) {
     const pilihanTipe = Object.fromEntries(Object.entries(NAMA_TIPE).map(([k, nama]) => [k, `${nama} (${jumlah[k]})`]));
     wadah.replaceChildren(el("div", {},
       el("h2", { class: "judul-hasil" }, n ? `Hasil untuk “${q}”` : `Tidak ada hasil untuk “${q}”`),
-      r.dikoreksi && el("p", { class: "catatan" }, "Dicari sebagai ", el("strong", {}, r.tokens_dipakai.join(" ")), ", kata terdekat yang ada di koleksi."),
+      catatanQuery(r),
       n > 0 && el("div", { class: "bilah saring" },
         segmen("Tampilkan", "tipe", pilihanTipe, tipe, (nilai) => { tipe = nilai; daftar.replaceChildren(...daftarHasil(r)); }),
-        segmen("Metode ranking", "metode", NAMA_METODE, metode, (nilai) => { metode = nilai; cariTeks(q, true); })),
+        el("div", { class: "saring-kanan" },
+          el("label", { class: "centang" }, el("input", { type: "checkbox", id: "pakai-sinonim", checked: sinonim, onchange: (e) => ubahSinonim(e.target.checked, q) }), el("span", {}, "Sertakan sinonim")),
+          segmen("Metode ranking", "metode", NAMA_METODE, metode, (nilai) => { metode = nilai; cariTeks(q, "[name=metode]:checked"); }))),
       n ? daftar
         : el("div", { class: "kosong" }, el("p", {}, "Coba satu kata yang paling diingat dari memenya, atau cari dengan gambar stikernya."),
-          el("button", { type: "button", class: "tombol", onclick: () => $("berkas").click() }, "Cari dengan gambar")),
+          el("div", { class: "aksi" },
+            !r.sinonim && Object.keys(r.ekspansi).length > 0 && el("button", { type: "button", class: "tombol utama", onclick: () => ubahSinonim(true, q) }, "Cari dengan sinonim"),
+            el("button", { type: "button", class: "tombol", onclick: () => $("berkas").click() }, "Cari dengan gambar"))),
       gif,
       rincianQuery(r)));
-    if (fokusMetode) wadah.querySelector("[name=metode]:checked")?.focus();
+    if (fokus) wadah.querySelector(fokus)?.focus();
     umumkan(n ? `${r.doksli.length} doksli dan ${r.stiker.length} stiker ditemukan` : "Tidak ada hasil");
     tampilkanGif(q, gif, signal);
   } catch (e) {
     $("hal-cari").classList.add("ada-hasil");
-    tampilkanGalat(wadah, e, () => cariTeks(q));
+    tampilkanGalat(wadah, e, e.kode !== 422 && (() => cariTeks(q)));
   }
 }
 
 function rincianQuery(r) {
   const isi = [...r.tahapan];
   if (r.dikoreksi) isi.push(["Koreksi typo", r.tokens_dipakai]);
+  if (r.boolean) isi.push(["Boolean", r.boolean], ["Cara kerjanya", "AND = irisan, OR = gabungan, NOT = selisih. Dokumen disaring dulu, lalu diurutkan dengan skor."]);
+  if (r.sinonim) isi.push(["Bobot sinonim", `${angka(r.bobot_sinonim, 1)} × skor kata asli`]);
   isi.push(["Skor stiker", `skor teks stiker (${NAMA_METODE[metode]})`]);
   isi.push(["Skor doksli", `skor teks doksli + ${angka(r.bobot_stiker, 1)} × skor stiker terbaik dari doksli itu`]);
   return el("details", {}, el("summary", {}, "Cara sistem membaca pencarian ini"),
@@ -289,7 +314,7 @@ function kirimCari(teks) {
   $("hapus-q").hidden = !q.value;
   tutupSaran();
   if (!q.value) return pergi("/");
-  pergi(`/?${new URLSearchParams({ q: q.value, ...(metode !== "bm25" && { metode }), ...(tipe !== "semua" && { tipe }) })}`, false);
+  pergi(`/?${new URLSearchParams({ q: q.value, ...(metode !== "bm25" && { metode }), ...(tipe !== "semua" && { tipe }), ...(sinonim && { sinonim: 1 }) })}`, false);
 }
 
 q.addEventListener("input", perbaruiSaran);
@@ -312,6 +337,7 @@ $("form-cari").addEventListener("submit", (e) => {
   e.preventDefault();
   kirimCari(aktif >= 0 ? saran.children[aktif].dataset.teks : q.value);
 });
+$("contoh-boolean").addEventListener("click", (e) => kirimCari(e.target.textContent));
 $("hapus-q").addEventListener("click", () => { kirimCari(""); q.focus(); });
 document.addEventListener("keydown", (e) => {
   if (e.key !== "/" || e.ctrlKey || e.metaKey || e.altKey || $("rincian").open || $("hal-cari").hidden) return;
@@ -642,14 +668,16 @@ async function bukaEvaluasi() {
     if (r.jumlah_query) {
       const [a, b] = m.map((k) => r.ringkas[k].ap);
       const banding = a === b ? "BM25 dan TF-IDF sama baiknya" : `${NAMA_METODE[a > b ? "bm25" : "tfidf"]} lebih baik`;
+      const semuaSama = new Set(Object.values(r.ringkas).map((x) => x.ap)).size === 1;
       bagian.push(
         el("section", {}, el("h2", {}, `${banding} pada ${r.jumlah_query} query uji`),
-          el("p", { class: "pengantar" }, `Precision@${r.k} tertinggi yang mungkin dicapai adalah ${angka(r.p_maks)}, karena tiap query uji hanya punya sedikit doksli yang relevan.`),
-          tabel("ringkas", "Ringkasan evaluasi", [["Metode"], [`Precision@${r.k}`, "angka"], [`Recall@${r.k}`, "angka"], ["MAP", "angka"]],
-            m.map((k) => [NAMA_METODE[k], angka(r.ringkas[k].p), angka(r.ringkas[k].r), angka(r.ringkas[k].ap)]))),
+          el("p", { class: "pengantar" }, `Precision@${r.k} tertinggi yang mungkin dicapai adalah ${angka(r.p_maks)}, karena tiap query uji hanya punya sedikit doksli yang relevan.${semuaSama ? " Nilai dengan sinonim sama karena query uji ini sudah memakai kata yang ada di data." : ""}`),
+          tabel("ringkas", "Ringkasan evaluasi", [["Metode"], [`Precision@${r.k}`, "angka"], [`Recall@${r.k}`, "angka"], [`F1@${r.k}`, "angka"], ["MAP", "angka"], ["MRR", "angka"]],
+            Object.entries(r.ringkas).map(([k, x]) => [NAMA_METODE[k.split("+")[0]] + (k.includes("+") ? " + sinonim" : ""),
+              ...["p", "r", "f1", "ap", "rr"].map((metrik) => angka(x[metrik]))]))),
         el("section", { class: "blok" }, el("h2", {}, "Per query"),
           tabel("", "Evaluasi per query", [["Query"], ["Relevan"], ["Urutan BM25"], ["Urutan TF-IDF"], ["AP BM25", "angka"], ["AP TF-IDF", "angka"]],
-            r.detail.map((d) => [d.query, d.relevan.map(nama).join(", "), ...m.map((k) => d[k].top.map(nama).join(", ") || "Tidak ada"), ...m.map((k) => angka(d[k].ap))]))));
+            r.detail.map((d) => [d.query, d.relevan.map(nama).join(", "), ...m.map((k) => d.hasil[k].top.map(nama).join(", ") || "Tidak ada"), ...m.map((k) => angka(d.hasil[k].ap))]))));
     } else {
       bagian.push(el("p", { class: "pengantar" }, "Belum ada query uji yang cocok dengan koleksi. Isi data/qrels.json dengan query dan id doksli yang relevan."));
     }
@@ -694,6 +722,7 @@ function rute() {
     return rute();
   }
   metode = p.get("metode") === "tfidf" ? "tfidf" : "bm25";
+  sinonim = p.get("sinonim") === "1";
   tipe = p.get("tipe") in NAMA_TIPE ? p.get("tipe") : "semua";
   q.value = p.get("q") ?? "";
   $("hapus-q").hidden = !q.value;

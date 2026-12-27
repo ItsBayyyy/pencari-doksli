@@ -42,7 +42,7 @@ class TestNotebook(unittest.TestCase):
     def test_1_evaluasi_sama(self):
         r = c.get("/api/evaluasi").json()
         for m in ("bm25", "tfidf"):
-            self.assertEqual(r["ringkas"][m], {"p": 0.25, "r": 1.0, "ap": 1.0})
+            self.assertEqual({x: r["ringkas"][m][x] for x in ("p", "r", "ap")}, {"p": 0.25, "r": 1.0, "ap": 1.0})
 
     def test_query_kosong(self):
         for q in ("", "!!!", "zzzzqqq"):
@@ -122,6 +122,52 @@ class TestNotebook(unittest.TestCase):
         mesin.muat()
         self.assertEqual([x["id"] for x in cari("walrus")["stiker"]], [b])
         c.delete(f"/api/stiker/{b}")
+
+    def test_metrik(self):
+        from doksli.evaluasi import nilai
+        # Contoh dari worksheet pertemuan 5: P@5 = 0,60, R@5 = 0,75, F1 = 0,67.
+        x = nilai(["D1", "D2", "D3", "D5", "D4", "D8", "D7", "D6"], {"D1", "D3", "D4", "D7"}, 5)
+        self.assertEqual([round(x[m], 2) for m in ("p", "r", "f1", "ap", "rr")], [0.6, 0.75, 0.67, 0.71, 1.0])
+        self.assertEqual(nilai(["D2", "D3", "D1"], {"D1"}, 5)["rr"], 1 / 3)
+        self.assertEqual(nilai([], {"D1"}, 5)["f1"], 0)
+
+    def test_1_boolean(self):
+        def ids(q, **p):
+            r = c.get("/api/cari", params={"q": q, **p})
+            self.assertEqual(r.status_code, 200, q)
+            return {x["id"][-1] for x in r.json()["doksli"]}
+        self.assertEqual(ids("santai"), {"2", "8"})
+        self.assertEqual(ids("santai AND kopi"), {"2"})
+        self.assertEqual(ids("santai NOT kopi"), {"8"})
+        self.assertEqual(ids("santai AND NOT kopi"), {"8"})
+        self.assertEqual(ids("kucing OR nangis"), {"3", "4"})
+        self.assertEqual(ids("kucing OR santai AND kopi"), {"3", "2"})
+        self.assertEqual(ids("(kucing OR santai) AND kopi"), {"2"})
+        self.assertEqual(ids("mas hardn AND kenapa"), {"1"})
+        self.assertEqual(ids("NOT santai"), {"1", "3", "4", "5", "6", "7"})
+        self.assertEqual(ids("kucing AND kopi"), set())
+        self.assertEqual(ids("kucing and kopi"), {"3", "2"})  # huruf kecil bukan operator
+        for q in ("santai AND", "OR kopi", "(santai OR kopi", "santai NOT kopi)", "santai AND !!!", "NOT", "(" * 190 + "a AND b"):
+            r = c.get("/api/cari", params={"q": q})
+            self.assertEqual(r.status_code, 422, q)
+        # Doksli yang tidak lolos Boolean tidak boleh masuk lagi lewat stikernya.
+        sid = c.post("/api/stiker", json={"doksli_id": "doksli_002", "teks": "santai dulu"}).json()["id"]
+        self.assertEqual(ids("santai NOT kopi"), {"8"})
+        c.delete(f"/api/stiker/{sid}")
+
+    def test_1_sinonim(self):
+        for metode in ("bm25", "tfidf"):
+            self.assertEqual(cari("terkejut", metode)["hasil"], [])
+            r = c.get("/api/cari", params={"q": "terkejut", "metode": metode, "sinonim": True}).json()
+            self.assertEqual([x["id"] for x in r["doksli"]], ["doksli_006"])
+            asli = {x["id"]: x["skor"] for x in cari("sedih", metode)["doksli"]}
+            luas = c.get("/api/cari", params={"q": "sedih", "metode": metode, "sinonim": True}).json()["doksli"]
+            self.assertEqual([x["id"] for x in luas], ["doksli_004", "doksli_001"])
+            self.assertEqual(set(asli), {"doksli_004"})
+        r = c.get("/api/cari", params={"q": "sedih NOT nangis", "sinonim": True}).json()
+        self.assertEqual([x["id"] for x in r["doksli"]], ["doksli_001"])
+        self.assertEqual(r["boolean"], "(sedih OR nangis OR galau) AND NOT nangis")
+        self.assertEqual(r["ekspansi"], {"sedih": ["nangis", "galau"]})
 
     def test_hibrida(self):
         def buat(did, teks):

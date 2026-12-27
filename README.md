@@ -27,6 +27,11 @@ Doksli dan stiker dicari sekaligus, dengan BM25 atau TF-IDF pada satu inverted i
 
 Jadi teks yang hanya ada di stiker tetap bisa menemukan gambar aslinya. Bobot 0,5 (`BOBOT_STIKER` di `doksli/mesin.py`) membuat stiker hanya menjadi pendukung. Halaman Evaluasi menilai skor teks doksli saja, tanpa tambahan stiker.
 
+## Boolean dan query expansion
+
+- **Boolean:** `AND`, `OR`, `NOT` ditulis dengan huruf kapital, boleh memakai kurung, misalnya `santai NOT kopi`. AND adalah irisan, OR gabungan, dan NOT selisih himpunan dokumen. Dokumen disaring dulu, lalu diurutkan dengan BM25 atau TF-IDF.
+- **Query expansion:** centang "Sertakan sinonim" untuk ikut mencari kata bermakna mirip dari `KELOMPOK_SINONIM` di `doksli/teks.py`. Bobotnya 0,5 supaya kata yang diketik tetap diutamakan.
+
 ## Memakai data sendiri
 
 Cara termudah: buka Koleksi, lalu pilih **Tambah gambar**. Untuk mengubah atau menghapus, klik gambarnya, lalu pilih **Ubah** atau **Hapus**. Semua langsung berlaku tanpa menjalankan ulang server.
@@ -55,9 +60,10 @@ Salin `.env.example` menjadi `.env`, lalu isi `GIPHY_API_KEY`. Tanpa key, bagian
 | `main.py` | Server FastAPI dan API |
 | `doksli/teks.py` | Preprocessing: slang, stopword, stemming Sastrawi |
 | `doksli/indeks.py` | Inverted index, TF-IDF, BM25 |
+| `doksli/boolean.py` | Membaca query AND, OR, NOT |
 | `doksli/mesin.py` | Pencarian teks dan gambar, koreksi typo |
 | `doksli/gambar.py` | Stiker, perceptual hash, OCR |
-| `doksli/evaluasi.py` | Precision@k, Recall@k, MAP |
+| `doksli/evaluasi.py` | Precision@k, Recall@k, F1@k, MAP, MRR |
 | `doksli/data.py` | CSV, SQLite, data contoh |
 | `static/` | Antarmuka |
 | `tests/test_app.py` | Uji kesamaan hasil dengan notebook |

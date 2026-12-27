@@ -12,14 +12,16 @@ from rapidfuzz import fuzz, process
 
 from . import data, gambar
 from .config import DOKSLI_DIR, STIKER_DIR, TERHAPUS_DIR
+from .boolean import urai
 from .indeks import InvertedIndex
-from .teks import preprocess, tahapan
+from .teks import LABEL, SINONIM, preprocess, tahapan
 
 log = logging.getLogger("uvicorn.error")
 
 JARAK_KEMBAR = 6  # jarak pHash (dari 64 bit) yang dianggap gambar yang sama
 EKSTENSI = {"JPEG": ".jpg", "WEBP": ".webp"}  # format lain disimpan sebagai PNG
 
+BOBOT_SINONIM = 0.5  # sinonim kalah dari kata yang benar-benar diketik
 BOBOT_STIKER = 0.5  # stiker buatan pengguna hanya pendukung, jadi bobotnya setengah
 BOBOT_FIELD = {"nama": 3, "teks_meme": 2, "tag": 1, "deskripsi": 1}
 
@@ -79,22 +81,63 @@ class Mesin:
             hasil.append(cocok[0] if cocok else t)
         return hasil
 
-    def _skor_teks(self, query, metode):
-        """Skor teks semua dokumen (doksli dan stiker) dengan rumus dan index yang sama."""
-        langkah = tahapan(query)
-        tokens = langkah[-1][1]
-        dipakai = self._koreksi(tokens)
-        skor = self.index.skor_bm25(dipakai) if metode == "bm25" else self.index.skor_tfidf(dipakai)
-        return skor, {"tahapan": langkah, "tokens_dipakai": dipakai, "dikoreksi": dipakai != tokens}
+    def _sinonim(self, term):
+        return [s for s in SINONIM.get(term, []) if s in self.index.postings]
 
-    def cari(self, query, metode="bm25", k=10, bobot_stiker=BOBOT_STIKER):
-        """Pencarian hibrida.
+    def _skor(self, tokens, metode, sinonim=False):
+        """Skor teks semua dokumen (doksli dan stiker) dengan rumus dan index yang sama."""
+        tambahan = {s: BOBOT_SINONIM for t in tokens for s in (self._sinonim(t) if sinonim else []) if s not in tokens}
+        rumus = self.index.skor_bm25 if metode == "bm25" else self.index.skor_tfidf
+        return rumus([*tokens, *tambahan], tambahan)
+
+    def _periksa_boolean(self, simpul, sinonim, positif, negasi=False):
+        """Hitung himpunan dokumen yang memenuhi query. Mengembalikan (himpunan, bentuk teksnya).
+
+        AND = irisan, OR = gabungan, NOT = selisih. Term yang tidak dinegasikan dikumpulkan di
+        `positif` untuk menghitung skor. Sinonim menjadi OR, kecuali di dalam NOT.
+        """
+        jenis = simpul[0]
+        if jenis == "NOT":
+            himpunan, teks = self._periksa_boolean(simpul[1], sinonim, positif, not negasi)
+            return self.docs.keys() - himpunan, f"NOT {teks}"
+        if jenis in ("AND", "OR"):
+            (a, teks_a), (b, teks_b) = (self._periksa_boolean(s, sinonim, positif, negasi) for s in simpul[1:])
+            return (a & b if jenis == "AND" else a | b), f"({teks_a} {jenis} {teks_b})"
+        himpunan, bagian = set(self.docs), []
+        tokens = self._koreksi(preprocess(simpul[1]))
+        if not tokens:
+            raise ValueError("Operator AND, OR, atau NOT harus diikuti kata. Contoh: santai NOT kopi.")
+        for t in tokens:
+            pilihan = [t, *(self._sinonim(t) if sinonim and not negasi else [])]
+            himpunan &= set().union(*(self.index.postings.get(p, {}) for p in pilihan))
+            label = [LABEL.get(p, p) for p in pilihan]
+            bagian.append(f"({' OR '.join(label)})" if len(label) > 1 else label[0])
+        if not negasi:
+            positif += tokens
+        return himpunan, bagian[0] if len(bagian) == 1 else f"({' AND '.join(bagian)})"
+
+    def cari(self, query, metode="bm25", k=10, bobot_stiker=BOBOT_STIKER, sinonim=False):
+        """Pencarian hibrida, dengan Boolean dan query expansion kalau diminta.
 
         Skor stiker = skor teksnya.
         Skor doksli = skor teksnya + bobot_stiker x skor stiker terbaik yang dibuat dari doksli itu.
+        Pada query Boolean, operator menyaring dokumen lebih dulu, lalu skor mengurutkannya.
         """
+        pohon = urai(query)
         with self._kunci:
-            skor, info = self._skor_teks(query, metode)
+            lolos, ekspresi = None, None
+            if pohon:
+                dipakai = []
+                lolos, ekspresi = self._periksa_boolean(pohon, sinonim, dipakai)
+                ekspresi = ekspresi[1:-1] if pohon[0] in ("AND", "OR") else ekspresi
+                langkah, dikoreksi = [], False
+            else:
+                langkah = tahapan(query)
+                dipakai = self._koreksi(langkah[-1][1])
+                dikoreksi = dipakai != langkah[-1][1]
+            skor = self._skor(dipakai, metode, sinonim)
+            if lolos is not None:
+                skor = {d: skor.get(d, 0) for d in lolos}
             terbaik = defaultdict(float)
             stiker, doksli = [], []
             for d, s in skor.items():
@@ -104,12 +147,15 @@ class Mesin:
                     stiker.append({"id": d, **doc, "skor": round(s, 4)})
             for d in self.doksli:
                 teks, tambahan = skor.get(d, 0), bobot_stiker * terbaik.get(d, 0)
-                if teks + tambahan > 0:
+                if (teks + tambahan > 0) if lolos is None else (d in lolos):
                     doksli.append({"id": d, **self.docs[d], "skor": round(teks + tambahan, 4),
                                    "skor_teks": round(teks, 4), "tambahan_stiker": round(tambahan, 4)})
+            ekspansi = {LABEL.get(t, t): [LABEL[x] for x in s] for t in dict.fromkeys(dipakai) if (s := self._sinonim(t))}
         for daftar in (doksli, stiker):
-            daftar.sort(key=lambda x: -x["skor"])
-        return {**info, "bobot_stiker": bobot_stiker, "doksli": doksli[:k], "stiker": stiker[:k]}
+            daftar.sort(key=lambda x: (-x["skor"], x["id"]))
+        return {"tahapan": langkah, "tokens_dipakai": dipakai, "dikoreksi": dikoreksi, "boolean": ekspresi,
+                "sinonim": sinonim, "ekspansi": ekspansi, "bobot_sinonim": BOBOT_SINONIM, "bobot_stiker": bobot_stiker,
+                "doksli": doksli[:k], "stiker": stiker[:k]}
 
     # ---------- Pencarian gambar ----------
     def cari_dari_gambar(self, img, k=5):
@@ -122,7 +168,7 @@ class Mesin:
                 # Gambar acak biasanya mirip ~0,5, jadi 0,5-1 diskala ulang ke 0-1.
                 visual[did] = max(visual[did], (1 - (h - hd) / 64 - 0.5) / 0.5)
             teks = defaultdict(float)
-            skor = self._skor_teks(teks_ocr, "bm25")[0] if teks_ocr else {}
+            skor = self._skor(self._koreksi(preprocess(teks_ocr)), "bm25") if teks_ocr else {}
             for d, s in skor.items():
                 did = self.docs[d]["doksli_id"]
                 teks[did] = max(teks[did], s / max(skor.values()))
