@@ -1,0 +1,336 @@
+# Data sintetis untuk menguji mesin pencari. Nama, tag, deskripsi, dan teks di bawah ini
+# dibuat dengan bantuan AI, bukan dikumpulkan dari pengguna. Gambarnya diunduh dari API Imgflip.
+# Format: @ id | nama | tag | deskripsi, lalu = teks meme, lalu - teks stiker (dipisah titik koma).
+
+@ 181913649 | Drake pilih-pilih | pilihan, nolak, setuju | penyanyi menolak lalu menunjuk setuju
+= gak mau yang ini; nah ini baru mantap; pilih yang satunya aja
+- belajar dari jauh hari, belajar semalam sebelum ujian; bayar parkir mahal, jalan kaki dari rumah; baca buku tebal, nonton ringkasannya; masak sendiri, pesan makanan online; bangun pagi olahraga, bangun siang rebahan; chat duluan, nunggu dichat; nyatet materi, foto papan tulis; pakai payung, nunggu hujan reda; nabung tiap bulan, checkout tiap malam; tidur cepat, scroll sampai subuh; kopi pahit, kopi susu gula aren; naik tangga, nunggu lift
+
+@ 87743020 | Dua tombol | pilihan, bingung, keringat | kartun orang berkeringat bingung memilih dua tombol merah
+= pilih yang mana ya; dua-duanya penting; keringat dingin milihnya
+- ngerjain tugas atau tidur siang; makan enak atau hemat duit; jujur atau pura-pura gak tau; bales chat mantan atau blokir; ikut nongkrong atau istirahat; diet mulai hari ini atau besok; beli buku atau beli bakso; pulang kampung atau lembur; masuk kelas pagi atau lanjut mimpi; nonton satu episode lagi atau belajar; bayar utang atau beli sepatu; bingung pilih jurusan sampai pusing
+
+@ 112126428 | Cowok melirik | selingkuh, godaan, cowok | cowok menoleh ke perempuan lain sementara pacarnya kesal
+= mata jangan ke mana-mana; godaan selalu ada; pacar kesal di sebelah
+- aku, tugas deadline besok, game baru rilis; diet, aku, martabak manis; tabungan ditinggal demi diskon; skripsi dicuekin gara-gara drama korea; buku pelajaran kalah sama hp; resolusi tahun baru kalah sama kasur; laptop lama dicuekin lihat laptop baru; nasi di rumah kalah sama mie ayam; proyek lama belum selesai udah lirik proyek baru; kerjaan utama kalah sama ide sampingan; alarm pagi dicuekin demi selimut; playlist lama kalah sama lagu viral
+
+@ 217743513 | Uno ambil 25 kartu | kartu, uno, keras kepala | orang memegang banyak kartu uno karena menolak perintah
+= mending ambil 25 kartu; lakukan atau ambil kartu; gak bakal mau
+- minta maaf duluan atau ambil 25 kartu; ngaku salah atau ambil 25 kartu; berhenti begadang atau ambil 25 kartu; bales chat grup atau ambil 25 kartu; cuci piring sekarang atau ambil 25 kartu; baca syarat dan ketentuan atau ambil 25 kartu; hapus foto lama atau ambil 25 kartu; berhenti jajan atau ambil 25 kartu; simpan file dengan nama rapi atau ambil 25 kartu; tidur jam sembilan atau ambil 25 kartu; angkat telepon nomor asing atau ambil 25 kartu; mulai skripsi atau ambil 25 kartu
+
+@ 252600902 | Dari dulu memang begitu | astronot, luar angkasa, rahasia | dua astronot melihat bumi dari luar angkasa
+= loh ternyata selama ini; dari dulu emang gitu; baru sadar ya
+- jadi selama ini tugasnya kelompok; ternyata dosennya udah tau; jadi wifi tetangga gak pernah gratis; ternyata deadline-nya kemarin; jadi yang ngerjain cuma aku; ternyata kunci motornya di saku; jadi selama ini salah kelas; ternyata grup sebelah lebih rame; jadi diskonnya cuma harga dinaikin dulu; ternyata kameranya nyala dari tadi; jadi dia cuma nganggep teman; ternyata micnya gak pernah mute
+
+@ 322841258 | Anakin dan Padme | percakapan, curiga, senyum | cowok diam sementara perempuan tersenyum lalu curiga
+= tapi udah kan; iya kan; kok diem aja
+- aku udah kerjain bagianku, lengkap kan; besok presentasi, slide udah jadi kan; aku pinjam motormu, bensinnya diisi kan; aku masak sendiri, dapurnya aman kan; aku yang pegang uang kas, masih utuh kan; aku udah kirim email, ada lampirannya kan; aku ganti kodenya, udah dites kan; aku bawa kucingnya ke dokter, sehat kan; aku pesan tiket, tanggalnya bener kan; aku hapus file lama, udah dibackup kan; kita ketemu jam tujuh, malam kan; aku ngomong ke dosen, baik-baik kan
+
+@ 131940431 | Rencana Gru | rencana, gagal, papan | penjahat kartun menjelaskan rencana di papan lalu kaget sendiri
+= rencananya sempurna; eh kok jadi begini; tunggu dulu
+- belajar sebulan, bikin jadwal, jadwalnya hilang; nabung, buka aplikasi, checkout semua; tidur cepat, pegang hp sebentar, udah jam tiga; bikin kue, ikutin resep, kuenya gosong; daftar gym, bayar setahun, datang sekali; bikin kelompok, bagi tugas, semua menghilang; pasang alarm, bangun pagi, ternyata hari minggu; beli buku, taruh di rak, gak pernah dibaca; kirim pesan romantis, salah kirim, masuk grup keluarga; nanam cabai, siram tiap hari, dimakan ayam; hemat listrik, matikan lampu, kesandung meja; potong rambut sendiri, lihat tutorial, pakai topi sebulan
+
+@ 97984 | Anak kecil di depan kebakaran | anak, api, licik | anak kecil tersenyum licik di depan rumah terbakar
+= bukan aku kok; senyum dulu ah; siapa yang mulai
+- cuma mau masak mie; katanya kabelnya aman; aku cuma pencet satu tombol; tadi disuruh jaga dapur; servernya mati sendiri kok; aku cuma bilang jujur di grup; baru sehari magang; katanya boleh coba-coba; aku cuma ganti satu baris kode; pr-nya kebakar bu, beneran; lilin ulang tahunnya kebanyakan; niatnya bakar jagung
+
+@ 124822590 | Mobil belok mendadak | mobil, jalan, mendadak | mobil banting setir keluar jalan tol
+= belok dulu; gak jadi lurus; mendadak ganti arah
+- langsung pulang, mampir beli gorengan; ngerjain tugas, bersihin kamar dulu; tidur, buka video kucing; hidup sehat, promo beli satu gratis satu; ngomong serius, bikin lelucon; fokus rapat, mikirin makan siang; jalan utama, jalan tikus; belajar bab satu, beli alat tulis lucu; move on, buka foto lama; olahraga pagi, sarapan bubur; pulang tepat waktu, diajak ngobrol satpam; nabung, konser band favorit
+
+@ 135256802 | Jabat tangan kompak | kompak, sepakat, kuat | dua tangan berotot berjabat erat
+= kita sepakat; kompak banget; akhirnya setuju juga
+- anak kos dan mie instan; dosen dan mahasiswa sama-sama pengen libur; kucing dan bapak yang katanya gak suka kucing; hujan dan jemuran yang baru kering; tim bubur diaduk dan tim gak diaduk sama-sama lapar; ibu dan promo minyak goreng; mahasiswa akhir dan alasan klasik; tetangga dan suara bor hari minggu; dompet tipis dan akhir bulan; kakak dan adik kalau remote hilang; sopir angkot dan musik keras; kopi dan begadang
+
+@ 131087935 | Kejar balon | lari, cita-cita, halangan | tokoh kartun ditahan saat mengejar balon kuning
+= dikit lagi dapet; ada aja yang nahan; lepasin dong
+- aku mau produktif, ditahan kasur; mau kurus, ditahan bakwan; mau lulus cepat, ditahan revisi; mau hemat, ditahan ongkir gratis; mau tidur, ditahan pikiran sendiri; mau move on, ditahan kenangan; mau baca buku, ditahan notifikasi; mau pulang cepat, ditahan rapat dadakan; mau bangun pagi, ditahan selimut; mau jujur, ditahan rasa gak enak; mau liburan, ditahan saldo; mau fokus, ditahan teman ngajak main
+
+@ 4087833 | Tengkorak menunggu | nunggu, lama, bosan | tengkorak duduk menunggu di bangku taman
+= masih nunggu; lama banget sih; sampai jadi tulang
+- nunggu dosen bales email; nunggu teman yang katanya lima menit lagi; nunggu ibu selesai ngobrol di pasar; nunggu download selesai; nunggu gajian; nunggu dia peka; nunggu antrean dokter; nunggu revisi diterima; nunggu hujan reda di teras minimarket; nunggu grup kelompok ada yang bales; nunggu paket yang katanya sedang diantar; nunggu laptop lama nyala; nunggu giliran potong rambut
+
+@ 91538330 | Ada di mana-mana | mainan, banyak, bahu | mainan astronot merangkul mainan koboi yang cemas
+= di mana-mana; lihat, ada di mana-mana; banyak banget
+- revisi, revisi di mana-mana; tugas, tugas di mana-mana; diskon, diskon di mana-mana; undangan nikah, undangan di mana-mana; nyamuk, nyamuk di mana-mana; mantan, mantan di mana-mana; kabel, kabel di mana-mana; cicilan, cicilan di mana-mana; bug, bug di mana-mana; kucing oren, kucing oren di mana-mana; lubang jalan, lubang di mana-mana; kenangan, kenangan di mana-mana
+
+@ 224015000 | Bapak minta lagi | bapak, minta, dingin | bapak tua berjaket tebal meminta sesuatu
+= sekali lagi saya minta; mohon bantuannya; saya minta tolong
+- sekali lagi saya minta uang kas; sekali lagi saya minta kirim filenya; sekali lagi saya minta jangan reply all; sekali lagi saya minta perpanjangan deadline; sekali lagi saya minta kunci jawaban; sekali lagi saya minta helmnya dibalikin; sekali lagi saya minta matikan micnya; sekali lagi saya minta like dan komen; sekali lagi saya minta antre yang rapi; sekali lagi saya minta sandi wifi; sekali lagi saya minta foto grup dikirim; sekali lagi saya minta jangan spoiler
+
+@ 80707627 | Pablo kesepian | sepi, sedih, sendiri | bapak berkumis duduk melamun sendirian
+= sepi banget; sendirian lagi; melamun aja
+- grup sepi setelah tugas selesai; malam minggu di rumah lagi; nunggu teman online; semua orang udah wisuda; hari pertama tanpa kucing; libur panjang tanpa rencana; dia udah punya yang baru; kos kosong semua pulang kampung; selesai nonton serial favorit; ulang tahun gak ada yang ingat; sedih tapi gak tau kenapa; habis lebaran rumah jadi sepi
+
+@ 129242436 | Coba ubah pikiranku | debat, meja, pendapat | cowok duduk di meja dengan papan tulisan pendapat
+= coba bantah; ubah pikiranku; ini pendapatku
+- bubur gak usah diaduk; mie instan lebih enak dimasak orang lain; tidur siang itu kebutuhan; kucing yang punya rumah; rapat ini bisa jadi email; nasi goreng paling enak jam dua belas malam; senin seharusnya libur; ujian open book justru lebih susah; tahu bulat enak karena suaranya; kopi sachet gak kalah sama kafe; nanas gak pantas di pizza; kelompok ideal itu satu orang
+
+@ 188390779 | Perempuan teriak ke kucing | marah, kucing, makan | perempuan marah menunjuk kucing putih di meja makan
+= marah-marah mulu; kucingnya santai aja; kamu tuh ya
+- kamu bilang udah makan, aku cuma nyicip; siapa habisin rendang, kucing diam saja; katanya lima menit lagi, aku belum mandi; tugasnya mana, hilang dimakan kucing; kamu begadang lagi, cuma satu episode; kenapa gak bales, aku ketiduran; ini tagihan apa, itu makanan kucing; kamu gak dengerin aku, meong; piringnya siapa cuci, bukan urusan kucing; kenapa nilaimu segini, yang penting sehat; katanya diet, ini kan sayur; emosi karena sofa dicakar
+
+@ 309868304 | Tawaran barter | tawaran, tukar, jas | cowok berjas ungu menawarkan pertukaran
+= aku dapat ini, kamu dapat itu; tawaran menarik; deal gak
+- aku dapat jawaban, kamu dapat ucapan terima kasih; aku dapat tidur, kamu dapat giliran jaga; aku dapat gorengan terakhir, kamu dapat senyuman; aku dapat remote, kamu dapat ketenangan; aku dapat nilai, kamu dapat pengalaman; aku dapat kursi depan, kamu dapat pegang peta; aku dapat ayamnya, kamu dapat nasinya; aku dapat wifi, kamu dapat teman ngobrol; aku dapat hari libur, kamu dapat oleh-oleh; aku dapat selimut, kamu dapat kipas; aku dapat pujian, kamu dapat revisi; aku dapat kucing, kamu dapat bulunya
+
+@ 61579 | Gak semudah itu | sulit, serius, tangan | cowok berambut panjang membentuk lingkaran dengan jari
+= gak semudah itu; gak bisa begitu aja; dikira gampang
+- gak semudah itu bangun pagi; gak semudah itu makan keripik satu biji; gak semudah itu keluar dari grup keluarga; gak semudah itu lulus tepat waktu; gak semudah itu parkir di pasar; gak semudah itu melupakan dia; gak semudah itu bilang enggak ke ibu; gak semudah itu nemu kos murah; gak semudah itu berhenti scroll; gak semudah itu mindahin kucing yang tidur; gak semudah itu bikin judul skripsi; gak semudah itu ke minimarket beli satu barang
+
+@ 124055727 | Minta lagi dong | minta, butuh, nagih | orang berjaket menggaruk leher meminta sesuatu
+= ada lagi gak; minta lagi dong; butuh banget nih
+- ada lagi gak hari liburnya; ada lagi gak contoh soalnya; ada lagi gak kuota gratis; ada lagi gak kode promo; ada lagi gak rendang lebaran; ada lagi gak episode barunya; ada lagi gak video kucing lucu; ada lagi gak slot bimbingan; ada lagi gak kopi di dapur; ada lagi gak tisu di toilet; ada lagi gak kerupuknya; ada lagi gak alasan buat telat
+
+@ 438680 | Batman menampar Robin | tampar, komik, stop | pahlawan komik menampar temannya
+= stop ngomong; plak; jangan dibahas
+- kapan nikah, kapan bayar utang; nanti aja ngerjainnya, sekarang; cuma lima menit, plak; ada tugas gak bu, diam; bubur diaduk dulu, jangan; aku chat dia lagi ya, sadar; spoiler dikit ya, stop; kan masih besok, deadline tadi pagi; pinjam uang dulu, yang kemarin aja belum; aku mulai diet besok, dari tahun lalu; coba matiin terus nyalain, udah; cuma bercanda kok, gak lucu
+
+@ 102156234 | Spongebob mengejek | ejek, spongebob, kartun | spongebob menirukan gaya ayam untuk mengejek
+= nyenyenye; ngomong gitu lagi; ejek terus
+- aKu GaK bAkAl tElAt; besok aku mulai olahraga, nyenyenye; jangan lupa minum air, nyenyenye; kamu harus tidur cepat, nyenyenye; ini gampang kok soalnya, nyenyenye; cuma revisi dikit, nyenyenye; aku gak marah kok, nyenyenye; dulu waktu saya muda, nyenyenye; kan udah dibilangin, nyenyenye; aku bisa berhenti kapan aja, nyenyenye; rapatnya sebentar aja, nyenyenye; aku udah di jalan, nyenyenye
+
+@ 505705955 | Sinema sejati | film, kagum, hitam putih | sutradara tua mengangkat kedua tangan kagum
+= ini baru sinema; luar biasa; mahakarya
+- kucing jatuh dari kulkas, sinema; ibu parkir mundur sekali jadi, sinema; bapak benerin genteng pakai sandal, sinema; drama grup rt jam sebelas malam, sinema; mie instan dikasih telur setengah matang, sinema; anak tk pentas jadi pohon, sinema; satpam nyanyi di pos ronda, sinema; penjual es teh lempar gelas, sinema; ayam nyebrang jalan dengan percaya diri, sinema; presentasi tanpa persiapan tapi dapat a, sinema; tukang parkir muncul entah dari mana, sinema; rebutan prasmanan di kondangan, sinema
+
+@ 177682295 | Kalian digaji | gaji, kerja, heran | cowok remaja heran di depan mobil
+= loh kalian digaji; kok aku enggak; baru tau
+- loh kalian dapat snack rapat; loh kalian dapat kisi-kisi; loh kalian tidur delapan jam; loh kalian punya tabungan; loh kalian diajak liburan; loh kalian dibales dosen; loh kalian libur hari sabtu; loh kalian paham materinya; loh kalian dapat thr; loh kalian punya jadwal belajar; loh kalian kelompoknya kerja semua; loh kalian ngerti kodenya sendiri
+
+@ 427308417 | Nol hari tanpa | papan, hitung, ulang lagi | tokoh kartun mengganti papan angka menjadi nol
+= nol hari tanpa masalah; ulang dari nol; rekornya putus
+- nol hari tanpa jajan; nol hari tanpa bug; nol hari tanpa begadang; nol hari tanpa drama grup; nol hari tanpa kehilangan kunci; nol hari tanpa mikirin dia; nol hari tanpa telat; nol hari tanpa rapat dadakan; nol hari tanpa mie instan; nol hari tanpa bilang nanti; nol hari tanpa kucing naik meja; nol hari tanpa lupa sandi
+
+@ 100777631 | Apakah ini kupu-kupu | anime, salah paham, kupu-kupu | cowok anime berkacamata menunjuk kupu-kupu
+= apakah ini; salah paham; ini namanya apa
+- lihat email spam, apakah ini lowongan kerja; tidur empat jam, apakah ini istirahat; dia bales oke, apakah ini cinta; copy paste kode, apakah ini ngoding; jalan ke dapur, apakah ini olahraga; makan salad sekali, apakah ini diet; buka laptop, apakah ini produktif; dapat senyum kasir, apakah ini jodoh; ganti font, apakah ini revisi; nyalain lilin, apakah ini healing; baca judul berita, apakah ini riset; pindah dari kasur ke sofa, apakah ini liburan
+
+@ 79132341 | Jatuh dari sepeda | sepeda, jatuh, ulah sendiri | orang menusuk roda sepedanya sendiri lalu jatuh
+= ulah sendiri; siapa yang salah coba; nyalahin orang lain
+- begadang main game, kenapa aku ngantuk; gak pernah belajar, soalnya susah banget; checkout tiap malam, kok saldo habis; gak nyimpan file, laptopnya jahat; makan pedas level sepuluh, kenapa perutku; gak dengerin arahan, tugasnya gak jelas; chat mantan jam dua pagi, kenapa aku galau; nunda sebulan, waktunya kurang; gak bawa payung, hujannya gak sopan; gak baca petunjuk, barangnya rusak; hapus tanda titik koma, kodenya error; tidur sore, kenapa malam melek
+
+@ 101470 | Pasti alien | alien, teori, rambut | bapak berambut jabrik menjelaskan teori alien
+= pasti alien; gak ada penjelasan lain; percaya deh
+- kaus kaki hilang satu, alien; sinyal hilang pas rapat, alien; pulpen selalu hilang, alien; siapa habisin nasi, alien; kode jalan tanpa error, alien; jam lima tiba-tiba jam sembilan, alien; tutup botol lenyap, alien; harga cabai naik, alien; motor bergeser di parkiran, alien; nilai tiba-tiba bagus, alien; charger pindah kamar, alien; gorengan sisa satu lalu hilang, alien
+
+@ 67452763 | Squidward di jendela | iri, jendela, sendiri | squidward mengintip teman yang bermain dari jendela
+= lihat dari jauh aja; pengen ikut; iri tapi diam
+- lihat teman liburan dari kasur; lihat orang lain udah wisuda; lihat tetangga beli motor baru; lihat anak kelas lain pulang duluan; lihat grup sebelah udah kelar tugasnya; lihat orang makan pas lagi puasa; lihat dia jalan sama orang lain; lihat teman main hujan pas lagi sakit; lihat orang konser lewat story; lihat kucing tidur pas lagi lembur; lihat teman kantor cuti; lihat tim lain dapat dosen baik; lihat temen santai pas aku ujian
+
+@ 3218037 | Tempat piala kosong | piala, kosong, marah | bapak kartun menunjuk tempat piala kosong lalu marah
+= harusnya di sini; kalau aku punya; mana ada
+- di sini aku simpan tabunganku, kalau ada; di sini fotoku sama pacar, kalau ada; di sini ijazahku, kalau lulus; di sini jadwal tidurku, kalau punya; di sini motivasiku, kalau ada; di sini hari liburku, kalau dikasih; di sini mobilku, kalau kebeli; di sini hasil diskusi kelompok, kalau ada yang kerja; di sini medali lariku, kalau aku lari; di sini catatanku, kalau aku nyatet; di sini kesabaranku, kalau masih sisa; di sini rencana cadangan, kalau dibikin
+
+@ 28251713 | Semua dapat | hadiah, teriak, bagi-bagi | pembawa acara berbaju merah membagikan hadiah
+= kamu dapat, kamu dapat, semua dapat; bagi-bagi; gratis semuanya
+- kamu dapat revisi, semua dapat revisi; kamu dapat tugas, semua dapat tugas; kamu remedial, semua remedial; kamu dapat undangan, semua dapat undangan; kamu dapat flu, semua dapat flu; kamu dapat gorengan, semua dapat gorengan; kamu piket, semua piket; kamu dapat kucing, semua dapat kucing; kamu lembur, semua lembur; kamu dapat stiker, semua dapat stiker; kamu dapat cicilan, semua dapat cicilan; kamu dapat ceramah, semua dapat ceramah
+
+@ 178591752 | Pooh berjas | elegan, beruang, mewah | beruang kuning biasa lalu versi berjas rapi
+= versi elegan; biasa aja, berkelas; bahasa halusnya
+- rebahan, meditasi horizontal; nganggur, sedang mengeksplorasi peluang; makan di warteg, wisata kuliner lokal; telat, datang secara dramatis; lupa, sengaja menyederhanakan ingatan; ngutang, investasi dari teman; kamar berantakan, tata ruang kreatif; ngopi, menikmati ekstrak biji pilihan; nyontek, studi literatur kilat; tidur di kelas, belajar bawah sadar; jomblo, mandiri secara emosional; mie instan, pasta nusantara
+
+@ 247375501 | Doge kuat dan Cheems | anjing, dulu sekarang, lemah | anjing berotot berdampingan dengan anjing kecil sedih
+= dulu kuat, sekarang lemah; beda zaman; aku yang dulu
+- dulu begadang tiga hari kuat, sekarang jam sembilan ngantuk; awal semester semangat, akhir semester lemas; dulu lari keliling lapangan, sekarang naik tangga ngos-ngosan; kakek jalan kaki ke sekolah, aku ngeluh lampu merah; tulisan pertama di buku rapi, halaman terakhir cakar ayam; aku di chat berani, aku di dunia nyata diam; dulu hafal nomor telepon, sekarang lupa umur sendiri; niat pagi hari, kenyataan sore hari; dulu makan pedas santai, sekarang perut mules; aku sebelum ujian, aku setelah ujian; dulu main sampai magrib, sekarang capek duduk; kucingku lawan cicak, kucingku lawan vacuum
+
+@ 93895088 | Otak makin terang | otak, pintar, ide | gambar otak yang makin bercahaya
+= makin pintar; ide tingkat tinggi; pencerahan
+- baca buku, baca ringkasan, baca judul, lihat sampul; pakai alarm, pakai dua alarm, minta dibangunin ibu, gak tidur; cuci piring, rendam piring, pakai daun, makan di luar; nabung, investasi, minta uang, hidup di hutan; bikin catatan, foto catatan, pinjam catatan, ikhlas; masak nasi, pesan nasi, numpang makan, puasa; tanya dosen, tanya teman, tanya internet, tanya kucing; pakai jaket, pakai selimut, pakai kucing, pindah kota; ngoding, copy kode, minta teman, ganti jurusan; olahraga, nonton olahraga, beli sepatu olahraga, tidur; pakai payung, pakai plastik, lari, menikmati hujan; minta maaf, kirim makanan, kirim kucing, pindah planet
+
+@ 180190441 | Gambarnya sama saja | sama, kantor, beda | perempuan kantor bilang dua gambar itu sama
+= itu gambar yang sama; gak ada bedanya; sama aja
+- hari senin dan hari paling panjang; revisi pertama dan revisi final banget; nanti dan gak akan pernah; kamarku dan kapal pecah; gak papa dan ada apa-apa; diskon dan jebakan; bentar dan dua jam; kopi dan kepribadianku; adik dan alarm paling berisik; kasur dan magnet; dompetku dan gurun pasir; kucing oren dan preman pasar
+
+@ 55311130 | Semua baik-baik saja | api, anjing, tenang | anjing kartun minum kopi di ruangan terbakar
+= gak papa kok; semua baik-baik aja; santai dulu
+- deadline satu jam lagi, gak papa; semua chat belum dibalas, aman; saldo tinggal lima ribu, tenang; kode error di mana-mana, santai; dapur kebakaran, ngopi dulu; ujian besok baru buka buku, aman; laptop bunyi aneh, biarin aja; tiga tugas belum mulai, tarik napas; motor bocor dua-duanya, senyum aja; listrik mati pas belum simpan, gak papa; salah kirim chat ke dosen, pura-pura tenang; semuanya terkendali, bohong
+
+@ 370867422 | Megamind mengintip | dekat, tatapan, mengintip | tokoh biru berkepala besar menatap dari dekat
+= kok gak ada; gak punya ya; ngintip dulu
+- gak ada pacar ya; gak ada yang bales ya; gak ada uang ya; gak ada rencana malam minggu ya; gak ada progres skripsi ya; gak ada temen makan siang ya; gak ada sinyal ya; gak ada catatan ya; gak ada yang ngajak ya; gak ada ide judul ya; gak ada sisa cuti ya; gak ada kuota ya
+
+@ 284929871 | Mereka gak tau | pesta, pojok, sendiri | orang bertopi pesta berdiri di pojok ruangan
+= mereka gak tau; diam di pojok; gak ada yang tau
+- mereka gak tau aku bisa bahasa isyarat kucing; mereka gak tau aku yang bikin stiker ini; mereka gak tau aku belum tidur dua hari; mereka gak tau aku baru remedial; mereka gak tau aku pakai kaus kaki beda warna; mereka gak tau aku pengen pulang; mereka gak tau aku habisin kuenya; mereka gak tau aku pernah juara kelereng; mereka gak tau besok ada kuis; mereka gak tau aku mules; mereka gak tau aku cuma kenal tuan rumahnya; mereka gak tau aku hafal semua lagu ini
+
+@ 77045868 | Tawar di pegadaian | tawar, toko, harga | dua bapak penjaga toko gadai menawar harga
+= paling bisa segini; harga terbaik; nawar dulu
+- skripsi tiga tahun, paling bisa nilai b; usaha maksimal, paling bisa ucapan semangat; begadang semalam, paling bisa satu paragraf; niat olahraga, paling bisa dua kali push up; minta kenaikan gaji, paling bisa kopi gratis; ngajak jalan sebulan, paling bisa dibaca doang; beres-beres kamar, paling bisa geser barang; minta libur seminggu, paling bisa istirahat lima menit; jual motor tua, paling bisa ditukar ayam; janji datang pagi, paling bisa jam sebelas; minta diskon, paling bisa plastik gratis; cerita panjang lebar, paling bisa dibales oh
+
+@ 27813981 | Bapak senyum menahan sakit | bapak, senyum, pahit | bapak tua tersenyum pahit di depan laptop
+= senyum aja dulu; sakit tapi senyum; pura-pura kuat
+- laptop update pas mau presentasi; ditanya kapan lulus; bayar pajak motor lima tahun; dibilang tinggal revisi dikit; lihat hasil timbangan habis lebaran; klien minta balik ke desain pertama; dia cerita soal gebetan barunya; file yang dikirim ternyata kosong; dibilang masih muda kok capek; satu kelompok gak ada yang muncul; lihat harga tiket pulang kampung; duduk di kursi yang baru dicat
+
+@ 533936279 | Kurva lonceng | kurva, statistik, pintar | kurva lonceng dengan tiga tokoh berbeda
+= ujung-ujungnya sama; yang tengah ribet sendiri; sederhana aja
+- tidur aja, harus pakai jadwal tidur ilmiah, tidur aja; pakai kertas, pakai dua belas aplikasi catatan, pakai kertas; makan nasi, hitung kalori tiap butir, makan nasi; tulis kode biasa, pakai sepuluh framework, tulis kode biasa; jalan kaki, beli alat lari mahal, jalan kaki; tanya langsung, analisis tanda bacanya, tanya langsung; kopi tubruk, alat seduh lima juta, kopi tubruk; simpan di folder, sistem arsip tujuh lapis, simpan di folder; beli yang ada, bandingkan enam puluh ulasan, beli yang ada; minum air putih, suplemen impor, minum air putih; matikan nyalakan lagi, baca dokumentasi seharian, matikan nyalakan lagi; peluk kucing, teori kebahagiaan modern, peluk kucing
+
+@ 89370399 | Pikirin baik-baik | pintar, licik, ide | cowok menunjuk pelipis sambil tersenyum
+= mikir dulu dong; pinter kan; akal-akalan
+- gak bisa telat kalau gak datang; gak bisa gagal ujian kalau gak ikut; gak bisa ditolak kalau gak nembak; gak bakal kehabisan uang kalau emang gak punya; gak perlu cuci piring kalau makan pakai daun; gak bakal kena spoiler kalau gak punya teman; gak bisa kesiangan kalau gak tidur; gak ada bug kalau gak ada kode; gak perlu nyetrika kalau bajunya dari dulu kusut; gak bisa kehilangan payung kalau gak pernah bawa; gak bakal lupa sandi kalau semua gak dikunci; gak bisa salah jawab kalau dikosongin
+
+@ 148909805 | Boneka monyet melirik | monyet, canggung, melirik | boneka monyet melirik ke samping dengan canggung
+= pura-pura gak lihat; canggung banget; lirik-lirik
+- dosen tanya siapa belum ngumpul; ibu tanya siapa pecahin gelas; ditanya siapa yang kentut; guru bilang ada yang nyontek; teman nagih utang di depan umum; ketemu mantan di minimarket; ada yang nangis di bioskop; manggil orang ternyata salah orang; ditanya udah baca bukunya belum; lagu keputar keras di perpustakaan; adik ngadu ke bapak; orang tua buka riwayat belanja
+
+@ 110163934 | Pasangan di kasur | overthinking, pasangan, mikir | perempuan curiga sementara cowok melamun
+= dia mikirin apa sih; pasti mikirin yang lain; susah tidur
+- dia pasti mikirin orang lain, kompor udah mati belum ya; kenapa semut gak pernah macet; kalau ikan haus minum apa; tadi pagar dikunci gak ya; kenapa kode tadi bisa jalan; siapa yang pertama kali goreng tempe; besok seragamnya warna apa; kenapa bulu kucing gak pernah habis; tadi aku bilang selamat makan ke tukang parkir; titik koma yang hilang di baris berapa; kalau hari libur jatuh di hari libur gimana; kenapa pintu warung ditulis dorong tapi ditarik
+
+@ 92084495 | Teori konspirasi papan | teori, kertas, ribet | cowok berantakan menjelaskan papan penuh kertas
+= semuanya nyambung; dengerin dulu; ini masuk akal
+- aku jelasin kenapa dia bales pakai titik; aku jelasin alur film ini dari awal; aku jelasin kenapa tugasku telat; aku jelasin silsilah keluarga pas lebaran; aku jelasin ke mana perginya uang bulanan; aku jelasin kenapa kabelnya harus begini; aku jelasin aturan main kartu ke teman baru; aku jelasin hubungan semua tokoh drama ini; aku jelasin database buatan senior; aku jelasin rute angkot ke turis; aku jelasin drama grup kelas ke kakak; aku jelasin kenapa kita harus beli kucing
+
+@ 195515965 | Badut dandan | badut, polos, percaya | orang berdandan bertahap menjadi badut
+= percaya aja terus; jadi badut; makin parah
+- dia bilang nanti ngabarin, aku nungguin; kata dosen ujiannya gampang, aku percaya; katanya cuma lihat-lihat, pulang bawa lima kantong; kali ini aku bakal nyicil tugas, pasti; teman bilang udah di jalan, aku berangkat duluan; satu episode aja habis itu tidur; aku simpan uangnya biar aman, lupa di mana; katanya gratis, ongkirnya lima puluh ribu; ini terakhir kali aku pinjemin dia; besok pasti bangun jam lima; dia follow balik, aku pilih nama anak; katanya kerja santai, lembur tiap hari
+
+@ 206151308 | Tiga Spiderman saling tunjuk | tunjuk, sama, saling tuduh | tiga manusia laba-laba saling menunjuk
+= kamu; bukan aku, kamu; saling tunjuk
+- siapa yang presentasi duluan; siapa yang bawa charger; siapa yang belum bayar kas; siapa yang rusakin kodenya; siapa yang harusnya jemput; siapa yang habisin sabun; siapa yang janji bikin slide; siapa yang ngajak begadang; siapa yang buka pintu buat tamu; siapa yang matikan lampu; siapa yang balas chat dosen; siapa yang cuci piring malam ini
+
+@ 84341851 | Kermit jahat | bisikan, jahat, katak | katak hijau berhadapan dengan versi jahat bertudung
+= jangan dengerin; sisi jahatku bilang; tapi kan
+- aku harus belajar, tidur aja dulu; aku mau hemat, beli sekarang mumpung diskon; aku gak boleh kepo, lihat profilnya; aku harus sabar, bales pakai huruf besar; aku mau diet, pesan yang jumbo; aku harus jujur, bilang macet aja; satu episode cukup, putar lagi; aku harus berangkat, lima menit lagi; jangan ganggu kucing tidur, cium perutnya; aku harus simpan sisa kue, makan sekarang; aku udah move on, chat dia jam dua pagi; aku harus fokus rapat, buka toko online
+
+@ 354700819 | Dua orang di bus | bus, sudut pandang, jendela | dua penumpang bus, satu murung satu senang
+= beda sudut pandang; satu bus beda nasib; lihat sisi lain
+- senin lagi, lima hari lagi sabtu; hujan gak bisa main, hujan enak buat tidur; dapat c, gak ngulang; dompet kosong, gak takut copet; sinyal hilang, akhirnya bisa istirahat; ditinggal teman, bisa makan sendiri; macet dua jam, sempat tidur dua jam; tugas banyak, ada alasan gak ikut arisan; nilai turun, masih ada remedial; laptop rusak, gak bisa lembur; gak diundang, gak perlu nyumbang; kucing tidur di baju bersih, kucingnya nyaman
+
+@ 163573 | Pelangi Spongebob | imajinasi, pelangi, spongebob | spongebob membuat pelangi dengan kedua tangan
+= imajinasi; bayangin aja; andai saja
+- tugas selesai sendiri; gajian dua kali sebulan; tanggal merah di hari jumat dan senin; dosen lupa ada kuis; dia bales dalam satu menit; wifi kos lancar jam tujuh malam; kode jalan sekali coba; satu kelompok kerja semua; saldo gak pernah turun; bangun tidur langsung wangi; jalanan sepi jam pulang kantor; kucing nurut waktu dipanggil; mie ayam datang sebelum lapar
+
+@ 187102311 | Naga berkepala tiga | naga, aneh sendiri, kepala | dua kepala naga garang dan satu kepala konyol
+= yang satu beda sendiri; yang ketiga kenapa; satu keluarga
+- kakak dokter, kakak insinyur, aku main layangan; matematika, fisika, prakarya; ketua, sekretaris, seksi makan; singa, harimau, kucing oren; laporan, presentasi, stiker wa; kopi hitam, espresso, susu cokelat; teman kelompok rajin, teman kelompok pintar, aku yang ngeprint; senin, selasa, sabtu; backend, database, tombol yang miring; ayah serius, ibu serius, adik pakai panci di kepala; motor balap, motor gede, sepeda roda tiga; bimbingan, seminar, foto wisuda
+
+@ 61585 | Brian apes | apes, sial, senyum kawat gigi | remaja berkawat gigi dengan rompi kotak-kotak
+= apes banget; sial terus; hari yang buruk
+- bawa payung, gak hujan, payungnya hilang; belajar bab satu, keluar bab dua; menang undian, hadiahnya voucher kedaluwarsa; pertama kali bolos, dosennya bagi nilai; kirim lamaran, salah nama perusahaan; parkir di tempat teduh, kena kotoran burung; duduk paling belakang, kelasnya dibalik; pakai baju putih, makan rawon; antre satu jam, tutup pas giliranku; pasang alarm, hpnya mati; ikut lari maraton, salah hari; beli tiket konser, penyanyinya sakit
+
+@ 316466202 | Monyet rapat | monyet, rapat, meja | tiga orang utan duduk mengelilingi meja
+= rapat penting; tiga monyet; mana yang lain
+- rapat tanpa agenda; kelompok kami setelah tiga jam diskusi; panitia nentuin warna pita; rapat rt bahas ayam lepas; nunggu orang keempat yang bawa laptop; sidang memutuskan makan di mana; podcast tanpa topik; tim yang ngerjain sejam sebelum deadline; rapat evaluasi rapat kemarin; kumpul keluarga bahas grup keluarga; brainstorming tanpa brain; wawancara kerja di kebun pisang
+
+@ 216523697 | Geng kompak | geng, benci, teman | sekelompok teman berdiri berpose di toko
+= semua temanku gak suka; kompak gak suka; geng kita
+- geng kita gak suka hari senin; geng kita gak suka tugas kelompok; geng kita gak suka kuis dadakan; geng kita gak suka sayur pahit; geng kita gak suka iklan yang gak bisa dilewati; geng kita gak suka alarm; geng kita gak suka biaya admin; geng kita gak suka macet; geng kita gak suka kata sandi harus ada simbol; geng kita gak suka hujan pas nyuci; geng kita gak suka teman yang bilang terserah; geng kita gak suka ongkir mahal
+
+@ 247113703 | Kereta menabrak bus | tabrak, kereta, bus | kereta api menabrak bus sekolah kuning
+= langsung kena; gak sempat menghindar; hantam
+- rencana liburan, tagihan servis motor; semangat pagi, email dari dosen; tidur nyenyak, alarm jam lima; saldo habis gajian, tanggal jatuh tempo; akhir pekan santai, tugas dadakan; diet hari pertama, undangan prasmanan; kode yang rapi, permintaan baru klien; mood bagus, komentar tante pas lebaran; jemuran kering, hujan deras; percaya diri, soal nomor satu; tabungan, servis laptop; jadwal rapi, teman ngajak main
+
+@ 259237855 | Leo ketawa | ketawa, gelas, meremehkan | cowok berjanggut tertawa sambil memegang gelas
+= ketawa dulu; lucu juga; hahaha
+- pas dia bilang bakal datang tepat waktu; pas guru bilang ini gak masuk ujian; pas teman bilang gak belajar sama sekali; pas saldo bilang cukup; pas ramalan cuaca bilang cerah; pas aku bilang mau tidur cepat; pas toko bilang harga pas; pas ngakak sendiri baca chat lama; pas kucing jatuh lalu pura-pura sengaja; pas bug-nya pindah ke laptop teman; pas adik kena marah gantian; pas musuh salah jawab di kelas
+
+@ 1035805 | Rapat lempar jendela | rapat, bos, ide | bos melempar karyawan keluar jendela saat rapat
+= ada ide; usulnya jujur banget; keluar kamu
+- gimana biar hemat, kurangi rapat; gimana biar karyawan senang, naikin gaji; gimana biar nilai naik, kasih kisi-kisi; kenapa proyek telat, bapak ganti terus; gimana biar kelas ramai, bubar cepat; mau makan apa, terserah; gimana biar grup aktif, bubarkan aja; gimana ningkatin penjualan, produknya diperbaiki; gimana biar gak macet, libur aja; siapa mau lembur, siapa yang bayar; gimana biar server kuat, jangan dimatiin; tema acara apa, tidur siang bersama
+
+@ 166969924 | Tambal pakai lakban | lakban, tambal, bocor | orang menambal tangki air bocor dengan lakban
+= tambal aja dulu; solusi sementara; yang penting jalan
+- masalah hidup, tidur siang; seribu bug, satu baris try except; kurang tidur, kopi tiga gelas; dompet bocor, celengan ayam; nilai jelek, tugas tambahan; hati retak, es krim; atap bocor, ember; sinyal jelek, pindah ke teras; laporan kosong, font diperbesar; hubungan renggang, stiker lucu; perut lapar, permen mint; motor bunyi, volume musik dinaikin
+
+@ 224514655 | Sembunyi dari terminator | sembunyi, takut, anime | anak perempuan anime bersembunyi dari robot tengkorak
+= jangan sampai ketemu; sembunyi dulu; takut ketahuan
+- aku sembunyi dari tugas kelompok; aku sembunyi dari penagih uang kas; aku sembunyi dari pertanyaan kapan nikah; aku sembunyi dari dosen pembimbing; aku sembunyi dari ibu yang nyari tupperware; aku sembunyi dari giliran nyapu; aku sembunyi dari notifikasi kerja; aku sembunyi dari teman yang mau pinjam duit; aku sembunyi dari timbangan; aku sembunyi dari grup panitia; aku sembunyi dari kecoa terbang; aku sembunyi dari hari senin
+
+@ 114585149 | Burung camar tarik napas | burung, teriak, napas | burung camar menarik napas lalu berteriak
+= tarik napas dulu; siap teriak; aaaaa
+- ditanya siapa yang mau makan; dengar lagu masa sekolah diputar; ada yang salah ngomong bubur; tukang bakso lewat depan rumah; ayam tetangga jam tiga pagi; denger diskon tengah malam; ada kucing lucu di jalan; guru lupa ngasih pr dan ada yang ngingetin; tim favorit cetak gol; wifi nyala lagi; ada yang bilang nanas enak di pizza; lihat teman lama di bandara; sinyal masuk pas kirim tugas
+
+@ 226297822 | Panik tenang panik | panik, tenang, patung | kepala patung panik lalu tenang lalu panik lagi
+= panik; tenang dulu; panik lagi
+- lupa ada ujian, ujiannya open book, bukunya ketinggalan; hp hilang, ternyata di saku, sakunya bolong; telat bangun, ternyata minggu, minggu ada kelas pengganti; dosen datang, cuma ambil tas, tasnya di sebelahku; file hilang, ada di sampah, sampahnya udah dikosongin; dompet ketinggalan, bisa bayar pakai hp, hpnya mati; hujan deras, bawa payung, payungnya bolong; dipanggil bos, dipuji, ternyata salah orang; motor mati, tinggal isi bensin, pom tutup; dia mengetik, cuma stiker, stikernya kosong; kucing hilang, ada di lemari, di atas baju putih; nilai keluar, lulus, itu nilai orang lain
+
+@ 110133729 | Dua Spiderman | kembar, tunjuk, sama | dua manusia laba-laba saling menunjuk
+= loh kok sama; kembar; eh kita sama
+- ketemu orang pakai baju yang sama; dua orang sama-sama lupa bawa uang; sama-sama bilang terserah; sama-sama salah masuk kelas; ketemu orang yang sama-sama kabur dari rapat; sama-sama nunggu dichat duluan; dua teman sama-sama belum belajar; sama-sama suka kucing oren; sama-sama pura-pura paham; ketemu nama sama di absen; sama-sama nyari kacamata yang lagi dipakai; sama-sama rebutan gorengan terakhir
+
+@ 221578498 | Pose di samping makam | makam, senyum, tamat | cowok berjas berpose tersenyum di samping nisan
+= tamat sudah; selamat tinggal; istirahat dengan tenang
+- selamat tinggal akhir pekan; selamat tinggal tabungan; selamat tinggal niat diet; selamat tinggal waktu tidur; selamat tinggal ipk; selamat tinggal kuota malam; selamat tinggal jadwal belajar; selamat tinggal gorengan terakhir; selamat tinggal semangat awal semester; selamat tinggal baterai laptop; selamat tinggal rambut panjang; selamat tinggal rahasia di grup
+
+@ 61556 | Nenek kaget lihat laptop | nenek, laptop, kaget | nenek berkacamata kaget melihat layar laptop
+= apa ini; nenek baru tau; loh kok ada ini
+- lihat harga sepatu cucu; baca komentar di video masak; nemu foto muda di internet; lihat nama fotonya diganti jadi kucing; pencet tombol satu langsung kebeli panci; baca arti bahasa gaul; lihat cucu joget di internet; grup keluarga isinya stiker semua; lihat resep rendang pakai keju; kaget ada orang di dalam video call; lihat tagihan listrik online; nyari kacamata pakai internet
+
+@ 133946291 | Saya juga ilmuwan | ilmuwan, bangga, jas | bapak berjas tersenyum bangga di taman kampus
+= saya juga ahli; bangga dikit; gini-gini aku
+- habis benerin wifi pakai restart, saya juga teknisi; habis ganti galon sendiri, saya juga atlet; habis masak telur, saya juga koki; habis edit foto profil, saya juga desainer; habis baca satu artikel, saya juga peneliti; habis nyiram tanaman, saya juga petani; habis parkir sekali jadi, saya juga pembalap; habis nulis caption, saya juga penyair; habis nebak cuaca, saya juga peramal; habis jalan satu kode, saya juga programmer; habis ngasih saran ke teman, saya juga psikolog; habis pasang rak miring, saya juga arsitek
+
+@ 145139900 | Buka topeng | topeng, terungkap, hantu | detektif membuka topeng hantu
+= ternyata kamu; terungkap sudah; buka topengnya
+- error misterius, ternyata typo; hantu dapur, ternyata kucing; lapar tengah malam, ternyata bosan; diskon besar, ternyata harga normal; sakit kepala, ternyata belum makan; teman baik hati, ternyata mau pinjam uang; masalah jaringan, ternyata kabel belum dicolok; pengagum rahasia, ternyata operator seluler; kerja fleksibel, ternyata kerja terus; dosen galak, ternyata suka kucing; tugas ringan, ternyata dua puluh halaman; lagu baru, ternyata nada dering lama
+
+@ 234202281 | Muncul di belakang | muncul, gelap, belakang | orang tertawa tanpa sadar ada sosok di belakangnya
+= di belakangmu; belum sadar; lagi seneng-senengnya
+- aku ketawa, deadline di belakang; aku main game, ibu di belakang; aku ngomongin bos, bosnya di belakang; aku liburan, tagihan di belakang; aku santai, revisi di belakang; aku nyanyi keras, tetangga di belakang; aku makan mie, kucing di belakang; aku tidur siang, alarm di belakang; aku nonton, tugas kelompok di belakang; aku belanja, tanggal tua di belakang; aku nyontek, pengawas di belakang; aku pamer nilai, soal berikutnya di belakang
+
+@ 155067746 | Pikachu kaget | kaget, kuning, mulut terbuka | pikachu kaget dengan mulut terbuka
+= hah serius; kok bisa; kaget sendiri
+- gak belajar lalu nilainya jelek; begadang lalu ngantuk; makan pedas lalu mules; beli mulu lalu uang habis; gak disimpan lalu hilang; nunda lalu numpuk; hujan-hujanan lalu pilek; gak ngisi bensin lalu mogok; ganggu kucing lalu dicakar; pakai sandi satu dua tiga lalu dibobol; gak dibaca lalu salah kirim; kopi jam sepuluh malam lalu gak bisa tidur
+
+@ 101956210 | Bisikan bikin merinding | bisik, merinding, kuping | mulut berbisik ke telinga lalu tangan merinding
+= merinding; bisikin dong; dengar ini
+- tugasnya dibatalin; besok libur; ongkirnya gratis; aku udah kerjain semua slidenya; dosennya gak masuk; masih ada rendang di kulkas; kamu gak perlu remedial; gajiannya dimajuin; parkirnya kosong; revisinya diterima; aku yang bayar; wifi-nya kencang tanpa sandi
+
+@ 162372564 | Efek domino | domino, akibat, kecil jadi besar | bapak menjatuhkan domino kecil sampai domino besar
+= awalnya sepele; dari kecil jadi besar; gara-gara satu hal
+- telat bangun lima menit, wisuda mundur setahun; beli satu pot, rumah jadi hutan; kasih makan satu kucing, sekarang ada sembilan; pinjam pulpen, akhirnya nikah; coba satu kode, pindah jurusan; salah kirim stiker, jadi panitia; ikut teman sekali, naik gunung tiap bulan; beli gelas lucu, renovasi dapur; bilang iya sekali, jadi ketua kelompok; nonton satu video, bangun jam satu siang; buang satu titik koma, begadang tiga hari; nyapa tetangga, jadi ketua rt
+
+@ 61520 | Fry curiga | curiga, mata sipit, ragu | tokoh kartun berambut oranye menyipitkan mata curiga
+= mencurigakan; gak yakin; ini beneran atau
+- gak tau dia bercanda atau marah; gak tau ini diskon atau jebakan; gak tau lapar atau bosan; gak tau soalnya mudah atau aku salah paham; gak tau dia ramah atau mau nagih utang; gak tau kodenya benar atau beruntung; gak tau ini senin atau minggu; gak tau dosennya baik atau lagi nguji; gak tau alarm belum bunyi atau udah lewat; gak tau kucingnya sayang atau lapar; gak tau aku pilek atau alergi tugas; gak tau dia bilang iya atau males debat
+
+@ 5496396 | Leo angkat gelas | selamat, bersulang, pesta | cowok berjas mengangkat gelas untuk bersulang
+= selamat ya; bersulang; untuk kalian semua
+- buat yang masih bangun jam segini; buat yang ngumpulin tugas satu menit sebelum tutup; buat yang selalu balikin tupperware; buat yang kerja kelompok beneran kerja; buat yang ngasih contekan dengan ikhlas; buat ibu yang selalu nyisain makanan; buat tukang parkir yang bantu keluar; buat teman yang ngingetin absen; buat yang sabar ngajarin orang tua pakai hp; buat yang bayar utang tanpa ditagih; buat penjual yang ngelebihin kerupuk; buat kucing yang nemenin lembur
+
+@ 72525473 | Ucapkan kalimatnya | kelas, sorak, bosan | anak kartun lesu lalu seisi kelas bersorak
+= ayo ngomong; bilang dong; semua bersorak
+- ayo pak bilang, kelas cukup sampai di sini; ayo bilang, tugasnya gak jadi; ayo bilang, nanti aku kabarin; ayo bang bilang, udah di jalan; ayo bilang, tinggal revisi dikit; ayo bu bilang, siapa yang belum makan; ayo bilang, dulu waktu saya muda; ayo bilang, di laptop saya jalan kok; ayo bilang, coba direstart dulu; ayo bilang, minggu depan libur; ayo bilang, harga teman; ayo bilang, ini yang terakhir
+
+@ 119139145 | Tombol biru | tombol, pencet, cepat | tangan menghantam tombol biru besar
+= pencet sekarang; langsung pencet; tanpa mikir
+- tombol lewati iklan; tombol tunda alarm; tombol besok aja; tombol gratis ongkir; tombol tambah kerupuk; tombol pulang sekarang; tombol matikan notifikasi grup; tombol keluar dari rapat; tombol pesan lagi; tombol cuti; tombol setuju tanpa baca; tombol ulang dari awal
+
+@ 342785297 | Kita gak sama | serius, jas, beda level | cowok berkacamata merapikan dasi dengan tatapan serius
+= kita tidak sama; beda level; kamu begitu, aku begini
+- kamu begadang karena tugas, aku karena video kucing, kita tidak sama; kamu diet karena sehat, aku karena tanggal tua, kita tidak sama; kamu bangun karena alarm, aku karena lapar, kita tidak sama; kamu diam karena bijak, aku karena gak paham, kita tidak sama; kamu lari karena olahraga, aku karena dikejar anjing, kita tidak sama; kamu belajar buat ujian, aku buat remedial, kita tidak sama; kamu simpan struk, aku simpan kenangan, kita tidak sama; kamu pakai kalender, aku pakai feeling, kita tidak sama; kamu masak pakai resep, aku pakai doa, kita tidak sama; kamu nangis karena film, aku karena bawang, kita tidak sama; kamu datang awal, aku datang akhirnya, kita tidak sama; kamu punya rencana, aku punya firasat, kita tidak sama
+
+@ 29562797 | Aku kaptennya sekarang | kapten, ambil alih, tatapan | cowok kurus menunjuk matanya di dalam kapal
+= lihat aku; aku kaptennya sekarang; aku yang pegang kendali
+- ketua kelompok izin, aku kaptennya sekarang; ibu ke pasar, aku yang pegang remote; bapak tidur, aku yang jaga warung; kakak merantau, kamarnya jadi milikku; dosen telat, aku yang duduk di depan; kucing naik kursi, dia kaptennya sekarang; admin grup keluar, aku admin sekarang; sopir ngantuk, aku yang pilih lagu; satpam cuti, ayam yang jaga gerbang; senior lulus, aku yang paling tua; panitia kabur, aku pembawa acaranya; adik lahir, dia bosnya sekarang
+
+@ 309668311 | Dua jalan | jalan, pilihan, persimpangan | anak berdiri di persimpangan jalan terang dan jalan gelap
+= pilih jalan mana; dua jalan; persimpangan hidup
+- jalan terang nyicil tugas, jalan gelap nanti aja; jalan terang tidur cepat, jalan gelap satu ronde lagi; jalan terang tanya dosen, jalan gelap nebak; jalan terang bawa bekal, jalan gelap jajan; jalan terang simpan cadangan, jalan gelap percaya laptop; jalan terang minta maaf, jalan gelap ganti nomor; jalan terang baca petunjuk, jalan gelap langsung rakit; jalan terang nabung, jalan gelap cicilan; jalan terang jalan kaki, jalan gelap mager; jalan terang tulis komentar kode, jalan gelap lupa artinya; jalan terang makan sayur, jalan gelap seblak level lima; jalan terang lupain dia, jalan gelap stalking
+
+@ 16464531 | Bukan urusanku | teh, katak, sindir | katak hijau minum teh dengan tenang
+= bukan urusanku sih; cuma bilang aja; minum teh dulu
+- katanya hemat tapi paketnya datang tiap hari, bukan urusanku; katanya sakit tapi update di pantai, bukan urusanku; katanya diet tapi piringnya dua, bukan urusanku; katanya sibuk tapi online terus, bukan urusanku; katanya ikhlas tapi diungkit, bukan urusanku; katanya move on tapi profilnya masih berdua, bukan urusanku; katanya kerja kelompok tapi satu nama, bukan urusanku; katanya gak suka kucing tapi dipangku, bukan urusanku; katanya rapat sebentar tapi bawa bantal, bukan urusanku; katanya benci drama tapi komentar duluan, bukan urusanku; katanya gak lapar tapi habis tiga, bukan urusanku; katanya jago tapi nyasar, bukan urusanku
+
+@ 123999232 | Gulungan kebenaran | kebenaran, gulungan, nolak | petualang menemukan gulungan lalu membuangnya
+= akhirnya ketemu; gak mau terima kenyataan; kebenaran pahit
+- kamu ngantuk karena begadang; uangmu habis karena jajan; tugasnya gak akan selesai sendiri; dia cuma ramah; kamu butuh minum air putih; foto liburan orang gak menunjukkan semuanya; satu episode lagi itu bohong; kamarmu gak akan rapi sendiri; kuota habis karena kamu sendiri; keripik separuh isinya angin; kucingmu cuma suka makanannya; bubur diaduk atau enggak rasanya sama
+
+@ 14371066 | Yoda bijak | bijak, nasihat, tua | makhluk hijau tua bertelinga panjang berwajah bijak
+= nasihat dariku; bijak itu; dengarkan ini anak muda
+- sabar kamu harus, lambat wifi ini; tidur kamu harus, larut sudah malam; menunda jangan, menumpuk tugas akan; membaca soal kamu harus, dua kali; lapar kamu bukan, bosan kamu iya; jajan terus kamu, menipis dompet akan; menyimpan file lupa, menangis kemudian; diam lebih baik, di grup keluarga; mencoba kamu harus, menyerah nanti saja; mengeluh boleh, mengerjakan tetap; minum air kamu harus, bukan kopi saja; percaya diri kamu harus, percaya ramalan jangan
+
+@ 101716 | Kudengar kamu suka | suka, ketawa, dobel | cowok berkepang tertawa senang
+= kudengar kamu suka; jadi aku kasih lagi; dobel
+- kudengar kamu suka rapat, jadi kita rapat bahas rapat; kudengar kamu suka tugas, jadi tugasnya beranak; kudengar kamu suka kucing, jadi kucingnya bawa kucing; kudengar kamu suka nasi, jadi nasi goreng lauk lontong; kudengar kamu suka grup, jadi ada grup di dalam grup; kudengar kamu suka kopi, jadi es batunya juga kopi; kudengar kamu suka daftar, jadi ini daftar berisi daftar; kudengar kamu suka tidur, jadi kamu mimpi sedang tidur; kudengar kamu suka mie, jadi rotinya isi mie; kudengar kamu suka stiker, jadi stikernya ditempel stiker; kudengar kamu suka revisi, jadi revisinya direvisi; kudengar kamu suka antre, jadi antre dulu buat ambil nomor antrean
+
+@ 170049790 | Lari dari badai | badai, lari, teriak | cowok berteriak dengan pusaran debu di belakangnya
+= lari; itu datang; awas di belakang
+- minggu ujian datang; tanggal tua datang; tante datang bawa pertanyaan; musim nikahan datang; ibu datang bawa sapu; tukang tagih datang; lebaran datang, baju belum dicuci; gelombang revisi datang; anak kecil datang ke kamar pas lebaran; hari senin datang; rombongan ibu-ibu diskon datang; kucing lapar datang jam empat pagi; musim laporan akhir datang
+
+@ 50421420 | Kecewa berat | kecewa, sedih, ekspresi berubah | cowok tersenyum lalu berubah kecewa
+= yah; kirain; langsung kecewa
+- ada pesan masuk, dari operator; buka kaleng biskuit, isinya benang jahit; dikira wangi rendang, ternyata lengkuas; besok libur, libur bersama diganti sabtu; nilai a, buat absen; pesanan sampai, punya tetangga; dia ngetik lama, cuma bilang oke; ada diskon, minimal belanja sejuta; hujan berhenti, pas udah sampai rumah; ketemu uang di saku, uang mainan; kelas selesai cepat, ada kelas pengganti; ada es krim di kulkas, isinya ikan; lift datang, penuh
+

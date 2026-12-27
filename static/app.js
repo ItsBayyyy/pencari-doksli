@@ -91,6 +91,21 @@ function kartu(x, keterangan) {
     keterangan && el("small", {}, keterangan)));
 }
 const kisi = (daftar, ket) => el("ul", { class: "kisi" }, daftar.map((x) => kartu(x, ket?.(x))));
+
+// Koleksi besar ditampilkan sebagian dulu supaya halaman tetap ringan.
+function kisiBertahap(daftar, ket, langkah = 12) {
+  const isi = kisi(daftar.slice(0, langkah), ket);
+  let tampil = isi.children.length;
+  if (tampil >= daftar.length) return isi;
+  const tombol = el("button", { type: "button", class: "tombol lagi", onclick: () => {
+    const baru = daftar.slice(tampil, tampil + langkah * 4).map((x) => kartu(x, ket?.(x)));
+    tampil += baru.length;
+    isi.append(...baru);
+    baru[0].querySelector("button").focus({ preventScroll: true });
+    if (tampil >= daftar.length) tombol.remove();
+  } }, "Tampilkan lebih banyak");
+  return el("div", {}, isi, tombol);
+}
 const kartuDoksli = (d) => ({ id: d.id, jenis: "doksli", doksli_id: d.id, judul: d.nama });
 
 function bukaRincian(x) {
@@ -168,11 +183,21 @@ const koleksiKosong = () => el("div", { class: "kosong" }, el("h2", {}, "Koleksi
   el("p", {}, "Tambahkan gambar meme pertama supaya bisa dicari dan dijadikan stiker."),
   el("button", { type: "button", class: "tombol", onclick: () => pergi("/tambah") }, "Tambah gambar"));
 
-function tampilkanBeranda() {
-  mulaiCari();
+// Gambar unggulan (data/unggulan.json) tampil lebih dulu, disusul doksli lainnya.
+async function susunanBeranda(signal) {
+  const unggulan = await json("/api/unggulan", { signal }).catch(() => []);
+  const id = new Set(unggulan.map((x) => x.id));
+  return [...unggulan, ...doksli.filter((d) => !id.has(d.id)).map(kartuDoksli)];
+}
+const ketBeranda = (x) => x.jenis === "stiker" && `Stiker dari ${cariDoksli(x.doksli_id).nama}`;
+
+async function tampilkanBeranda() {
+  const signal = mulaiCari();
   $("hal-cari").classList.remove("ada-hasil");
   if (!doksli.length) return $("hasil").replaceChildren(koleksiKosong());
-  $("hasil").replaceChildren(el("h2", { class: "tersembunyi" }, "Semua doksli"), kisi(doksli.map(kartuDoksli)));
+  const susunan = await susunanBeranda(signal);
+  if (signal.aborted) return; // pengguna sudah mulai mencari
+  $("hasil").replaceChildren(el("h2", { class: "tersembunyi" }, "Semua doksli"), kisi(susunan, ketBeranda));
 }
 
 function segmen(judul, nama, pilihan, terpilih, saatUbah) {
@@ -195,6 +220,7 @@ function daftarHasil(r) {
   const bagian = [["doksli", ketDoksli], ["stiker", ketStiker]].filter(([jenis]) => tipe === "semua" ? r[jenis].length : tipe === jenis);
   return bagian.map(([jenis, ket]) => el("section", { class: "hasil-jenis" },
     tipe === "semua" && el("h3", {}, NAMA_TIPE[jenis]),
+    r[jenis].length < r.jumlah[jenis] && el("p", { class: "catatan teratas" }, `${r[jenis].length} teratas dari ${r.jumlah[jenis]}`),
     r[jenis].length ? kisi(r[jenis], ket) : el("p", { class: "catatan" }, `Tidak ada ${jenis} yang cocok dengan pencarian ini.`)));
 }
 
@@ -222,10 +248,10 @@ async function cariTeks(q, fokus) {
   try {
     const r = await json(`/api/cari?${new URLSearchParams({ q, metode, sinonim })}`, { signal });
     $("hal-cari").classList.add("ada-hasil");
-    const n = r.doksli.length + r.stiker.length;
+    const n = r.jumlah.doksli + r.jumlah.stiker;
     const gif = el("div");
     const daftar = el("div", {}, daftarHasil(r));
-    const jumlah = { semua: n, doksli: r.doksli.length, stiker: r.stiker.length };
+    const jumlah = { semua: n, ...r.jumlah };
     const pilihanTipe = Object.fromEntries(Object.entries(NAMA_TIPE).map(([k, nama]) => [k, `${nama} (${jumlah[k]})`]));
     wadah.replaceChildren(el("div", {},
       el("h2", { class: "judul-hasil" }, n ? `Hasil untuk “${q}”` : `Tidak ada hasil untuk “${q}”`),
@@ -243,7 +269,7 @@ async function cariTeks(q, fokus) {
       gif,
       rincianQuery(r)));
     if (fokus) wadah.querySelector(fokus)?.focus();
-    umumkan(n ? `${r.doksli.length} doksli dan ${r.stiker.length} stiker ditemukan` : "Tidak ada hasil");
+    umumkan(n ? `${r.jumlah.doksli} doksli dan ${r.jumlah.stiker} stiker ditemukan` : "Tidak ada hasil");
     tampilkanGif(q, gif, signal);
   } catch (e) {
     $("hal-cari").classList.add("ada-hasil");
@@ -472,7 +498,7 @@ async function bukaStudio(p) {
   const terpilih = (cariDoksli(id) ?? cariDoksli(new FormData(formStiker).get("doksli")) ?? doksli[0]).id;
   $("pilih-doksli").replaceChildren(...doksli.map((d) => el("label", { title: d.nama },
     el("input", { type: "radio", name: "doksli", value: d.id, checked: d.id === terpilih, "aria-label": d.nama }),
-    el("img", { src: urlDoksli("thumb", d.id), alt: "", width: 72, height: 72 }))));
+    el("img", { src: urlDoksli("thumb", d.id), alt: "", width: 72, height: 72, loading: "lazy" }))));
   const strip = $("pilih-doksli");
   const pilihan = strip.querySelector(":checked")?.parentElement;
   if (pilihan) strip.scrollLeft = pilihan.offsetLeft - strip.offsetLeft - strip.clientWidth / 2 + 36;
@@ -520,11 +546,11 @@ async function bukaKoleksi() {
     const stiker = await json("/api/stiker");
     wadah.replaceChildren(
       el("section", {}, el("div", { class: "bilah" }, el("h2", {}, `Stiker (${stiker.length})`)),
-        stiker.length ? kisi(stiker, (x) => `Dari ${cariDoksli(x.doksli_id).nama}`)
+        stiker.length ? kisiBertahap(stiker, (x) => `Dari ${cariDoksli(x.doksli_id).nama}`)
           : el("div", { class: "kosong" }, el("p", {}, "Belum ada stiker. Stiker yang kamu tampilkan di koleksi akan muncul di sini."),
             el("button", { type: "button", class: "tombol", onclick: () => pergi("/buat") }, "Buat stiker"))),
       el("section", { class: "blok" }, el("div", { class: "bilah" }, el("h2", {}, `Doksli (${doksli.length})`),
-        el("button", { type: "button", class: "tombol", onclick: () => pergi("/tambah") }, "Tambah gambar")), kisi(doksli.map(kartuDoksli), (x) => cariDoksli(x.id).tag)));
+        el("button", { type: "button", class: "tombol", onclick: () => pergi("/tambah") }, "Tambah gambar")), kisiBertahap(doksli.map(kartuDoksli), (x) => cariDoksli(x.id).tag)));
   } catch (e) {
     tampilkanGalat(wadah, e, bukaKoleksi);
   }
@@ -667,7 +693,7 @@ async function bukaEvaluasi() {
     const bagian = [];
     if (r.jumlah_query) {
       const [a, b] = m.map((k) => r.ringkas[k].ap);
-      const banding = a === b ? "BM25 dan TF-IDF sama baiknya" : `${NAMA_METODE[a > b ? "bm25" : "tfidf"]} lebih baik`;
+      const banding = a === b ? "BM25 dan TF-IDF sama baiknya" : `${NAMA_METODE[a > b ? "bm25" : "tfidf"]} ${Math.abs(a - b) < 0.02 ? "sedikit " : ""}lebih baik`;
       const semuaSama = new Set(Object.values(r.ringkas).map((x) => x.ap)).size === 1;
       bagian.push(
         el("section", {}, el("h2", {}, `${banding} pada ${r.jumlah_query} query uji`),
@@ -682,10 +708,10 @@ async function bukaEvaluasi() {
       bagian.push(el("p", { class: "pengantar" }, "Belum ada query uji yang cocok dengan koleksi. Isi data/qrels.json dengan query dan id doksli yang relevan."));
     }
     bagian.push(el("details", {}, el("summary", {}, "Isi inverted index"),
-      el("p", { class: "pengantar" }, `${x.dokumen} dokumen, ${x.term} term unik, rata-rata ${angka(x.rata_panjang, 1)} token per dokumen.`),
+      el("p", { class: "pengantar" }, `${x.dokumen} dokumen, ${x.term} term unik, rata-rata ${angka(x.rata_panjang, 1)} token per dokumen.${x.term > x.postings.length ? ` Di bawah ini ${x.postings.length} term yang muncul di dokumen terbanyak.` : ""}`),
       el("div", { class: "indeks", tabindex: 0, role: "region", "aria-label": "Isi inverted index" },
         tabel("", "Inverted index", [["Term"], ["df", "angka"], ["Dokumen (frekuensi)"]],
-          x.postings.map((p) => [p.term, String(p.df), p.posting.map(([d, tf]) => `${d} (${tf})`).join(", ")])))));
+          x.postings.map((p) => [p.term, String(p.df), p.posting.map(([d, tf]) => `${d} (${tf})`).join(", ") + (p.df > p.posting.length ? `, dan ${p.df - p.posting.length} lainnya` : "")])))));
     wadah.replaceChildren(...bagian);
   } catch (e) {
     tampilkanGalat(wadah, e, bukaEvaluasi);

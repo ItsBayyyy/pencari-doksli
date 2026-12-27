@@ -14,6 +14,7 @@ MEME_DIR = BASE_DIR / "meme_bertext"    # (opsional) meme yang ada teksnya, untu
 TERHAPUS_DIR = BASE_DIR / "terhapus"    # cadangan gambar yang dihapus atau diganti
 CSV_PATH = BASE_DIR / "data.csv"
 QRELS_PATH = BASE_DIR / "qrels.json"
+UNGGULAN_PATH = BASE_DIR / "unggulan.json"  # id yang tampil paling atas di beranda
 DB_PATH = BASE_DIR / "stiker.db"
 
 UKURAN = 512                            # ukuran stiker WhatsApp

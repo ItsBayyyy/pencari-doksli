@@ -21,6 +21,7 @@ log = logging.getLogger("uvicorn.error")
 JARAK_KEMBAR = 6  # jarak pHash (dari 64 bit) yang dianggap gambar yang sama
 EKSTENSI = {"JPEG": ".jpg", "WEBP": ".webp"}  # format lain disimpan sebagai PNG
 
+PANJANG_KOREKSI = 5
 BOBOT_SINONIM = 0.5  # sinonim kalah dari kata yang benar-benar diketik
 BOBOT_STIKER = 0.5  # stiker buatan pengguna hanya pendukung, jadi bobotnya setengah
 BOBOT_FIELD = {"nama": 3, "teks_meme": 2, "tag": 1, "deskripsi": 1}
@@ -29,7 +30,7 @@ BOBOT_FIELD = {"nama": 3, "teks_meme": 2, "tag": 1, "deskripsi": 1}
 class Mesin:
     def __init__(self):
         self._kunci = threading.RLock()
-        data.siapkan_contoh()
+        data.siapkan_csv()
         data.siapkan_db()
         self.muat()
 
@@ -71,12 +72,16 @@ class Mesin:
 
     # ---------- Pencarian teks ----------
     def _koreksi(self, tokens):
-        """Ganti kata yang tidak dikenal dengan kata terdekat di index (skor fuzzy >= 75)."""
+        """Ganti kata yang tidak dikenal dengan kata terdekat di index (skor fuzzy >= 75).
+
+        Kata pendek dan kata di kamus sinonim dibiarkan: mengubah satu huruf saja bisa
+        mengganti maknanya, misalnya gaes menjadi apes.
+        """
         vocab = list(self.index.postings)
         hasil = []
         for t in tokens:
             cocok = None
-            if vocab and t not in self.index.postings:
+            if vocab and t not in self.index.postings and t not in SINONIM and len(t) >= PANJANG_KOREKSI:
                 cocok = process.extractOne(t, vocab, scorer=fuzz.ratio, score_cutoff=75)
             hasil.append(cocok[0] if cocok else t)
         return hasil
@@ -155,7 +160,7 @@ class Mesin:
             daftar.sort(key=lambda x: (-x["skor"], x["id"]))
         return {"tahapan": langkah, "tokens_dipakai": dipakai, "dikoreksi": dikoreksi, "boolean": ekspresi,
                 "sinonim": sinonim, "ekspansi": ekspansi, "bobot_sinonim": BOBOT_SINONIM, "bobot_stiker": bobot_stiker,
-                "doksli": doksli[:k], "stiker": stiker[:k]}
+                "jumlah": {"doksli": len(doksli), "stiker": len(stiker)}, "doksli": doksli[:k], "stiker": stiker[:k]}
 
     # ---------- Pencarian gambar ----------
     def cari_dari_gambar(self, img, k=5):
@@ -365,12 +370,13 @@ class Mesin:
         del self.docs[sid], self.hash_stiker[sid]
 
     # ---------- Statistik ----------
-    def statistik(self):
+    def statistik(self, maks_term=100, maks_dokumen=8):
+        """Ringkasan index; term yang paling banyak muncul ditampilkan lebih dulu."""
         with self._kunci:
             return {
                 "dokumen": self.index.N, "term": len(self.index.postings), "rata_panjang": round(self.index.avgdl, 1),
                 "postings": [
-                    {"term": t, "df": len(p), "posting": sorted(p.items())}
-                    for t, p in sorted(self.index.postings.items())
+                    {"term": t, "df": len(p), "posting": sorted(p.items(), key=lambda x: (-x[1], x[0]))[:maks_dokumen]}
+                    for t, p in sorted(self.index.postings.items(), key=lambda x: (-len(x[1]), x[0]))[:maks_term]
                 ],
             }

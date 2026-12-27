@@ -13,6 +13,10 @@ os.environ.update(DOKSLI_DATA=_tmp.name, PAKAI_OCR="0", GIPHY_API_KEY="")
 from fastapi.testclient import TestClient  # noqa: E402
 from PIL import Image  # noqa: E402
 
+import contoh  # noqa: E402
+
+contoh.siapkan()  # sebelum main diimpor, karena mesin langsung memuat data
+
 from doksli.gambar import render_stiker  # noqa: E402
 from main import app, mesin  # noqa: E402
 
@@ -25,16 +29,29 @@ def cari(q, metode="bm25"):
 
 
 class TestNotebook(unittest.TestCase):
-    def test_1_index_sama(self):
+    def test_0_sama_dengan_notebook(self):
+        from unittest import mock
+
+        from doksli import teks
+        # Versi web tidak membuang beberapa kata inti; di sini dibuang lagi supaya setara notebook.
+        with mock.patch.object(teks, "STOPWORDS", teks.STOPWORDS | teks.KATA_INTI):
+            mesin.muat()
+            self._sama_dengan_notebook()
+        mesin.muat()
+
+    def _sama_dengan_notebook(self):
         s = mesin.statistik()
         self.assertEqual((s["dokumen"], s["term"], s["rata_panjang"]), (8, 62, 20.9))
-
-    def test_1_skor_sama(self):
         self.assertEqual([(x["judul"], x["skor"]) for x in cari("mas hardin")["hasil"]], [("Mas Hardin", 7.1162)])
         self.assertEqual([(x["judul"], x["skor"]) for x in cari("santai dulu")["hasil"]],
                          [("Santuy", 2.0824), ("Bapak-bapak ngopi", 2.0579)])
 
+    def test_1_kata_inti(self):
+        self.assertEqual(cari("bapak")["hasil"][0]["id"], "doksli_002")
+
     def test_1_typo(self):
+        for q in ("gaes", "terkejut"):
+            self.assertFalse(cari(q)["dikoreksi"], q)
         r = cari("mas hardn")
         self.assertTrue(r["dikoreksi"])
         self.assertEqual(r["tokens_dipakai"], ["mas", "hardin"])
@@ -188,6 +205,16 @@ class TestNotebook(unittest.TestCase):
             self.assertEqual(mesin.cari("trenggiling", metode, bobot_stiker=0)["doksli"], [])
         for sid in (a, b, lain):
             c.delete(f"/api/stiker/{sid}")
+
+    def test_unggulan(self):
+        from doksli.config import UNGGULAN_PATH
+        self.assertEqual(c.get("/api/unggulan").json(), [])
+        sid = c.post("/api/stiker", json={"doksli_id": "doksli_002", "teks": "unggul"}).json()["id"]
+        UNGGULAN_PATH.write_text(f'["{sid}", "doksli_002", "sudah_tidak_ada"]', encoding="utf-8")
+        self.assertEqual([(x["id"], x["jenis"]) for x in c.get("/api/unggulan").json()], [(sid, "stiker"), ("doksli_002", "doksli")])
+        c.delete(f"/api/stiker/{sid}")
+        self.assertEqual([x["id"] for x in c.get("/api/unggulan").json()], ["doksli_002"])
+        UNGGULAN_PATH.unlink()
 
     def test_format_unduhan(self):
         sid = c.post("/api/stiker", json={"doksli_id": "doksli_001", "teks": "x", "publik": False}).json()["id"]

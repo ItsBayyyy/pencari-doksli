@@ -14,9 +14,10 @@ Buka <http://localhost:8000>. Di komputer lain, pasang dulu dependensinya:
 python -m venv .venv
 .venv\Scripts\python -m pip install -r requirements.txt
 .venv\Scripts\python -m pip install -r requirements-ocr.txt
+.venv\Scripts\python isi_imgflip.py
 ```
 
-Baris terakhir opsional. Tanpa OCR, pencarian dari gambar tetap jalan dengan perceptual hash saja.
+Baris `requirements-ocr.txt` opsional. Tanpa OCR, pencarian dari gambar tetap jalan dengan perceptual hash saja.
 
 ## Pencarian hibrida
 
@@ -29,12 +30,14 @@ Jadi teks yang hanya ada di stiker tetap bisa menemukan gambar aslinya. Bobot 0,
 
 ## Boolean dan query expansion
 
-- **Boolean:** `AND`, `OR`, `NOT` ditulis dengan huruf kapital, boleh memakai kurung, misalnya `santai NOT kopi`. AND adalah irisan, OR gabungan, dan NOT selisih himpunan dokumen. Dokumen disaring dulu, lalu diurutkan dengan BM25 atau TF-IDF.
+- **Boolean:** `AND`, `OR`, `NOT` ditulis dengan huruf kapital, boleh memakai kurung, misalnya `spongebob NOT pelangi`. AND adalah irisan, OR gabungan, dan NOT selisih himpunan dokumen. Dokumen disaring dulu, lalu diurutkan dengan BM25 atau TF-IDF.
 - **Query expansion:** centang "Sertakan sinonim" untuk ikut mencari kata bermakna mirip dari `KELOMPOK_SINONIM` di `doksli/teks.py`. Bobotnya 0,5 supaya kata yang diketik tetap diutamakan.
 
 ## Memakai data sendiri
 
 Cara termudah: buka Koleksi, lalu pilih **Tambah gambar**. Untuk mengubah atau menghapus, klik gambarnya, lalu pilih **Ubah** atau **Hapus**. Semua langsung berlaku tanpa menjalankan ulang server.
+
+Folder `data/` tidak ikut di repo karena berisi foto dan stiker pengguna.
 
 Stiker di koleksi juga bisa diubah dan dihapus dengan cara yang sama. Yang terhapus bisa dikembalikan dari **Koleksi > Terhapus**.
 
@@ -48,6 +51,16 @@ Untuk menambah banyak sekaligus:
 4. Jalankan ulang `main.py`.
 
 Punya meme yang ada teksnya? Simpan di `data/meme_bertext/` dengan nama `<id_doksli>__bebas.jpg`, lalu jalankan `python ekstrak_teks.py`.
+
+Gambar yang tampil paling atas di beranda diatur di `data/unggulan.json`, berisi daftar id doksli atau stiker.
+
+## Mengisi 1.000+ data
+
+```powershell
+.venv\Scripts\python isi_imgflip.py
+```
+
+Skrip ini menambah 83 template meme dan lebih dari 1.000 stiker. Gambarnya diunduh dari [API Imgflip](https://imgflip.com/api) dan hak ciptanya milik pemilik masing-masing, jadi tidak disertakan di repo. Nama, tag, dan teks stikernya di `data_imgflip.txt` adalah **data sintetis berbahasa Indonesia yang dibuat dengan bantuan AI**. Matikan server sebelum menjalankannya.
 
 ## GIPHY
 
@@ -64,6 +77,6 @@ Salin `.env.example` menjadi `.env`, lalu isi `GIPHY_API_KEY`. Tanpa key, bagian
 | `doksli/mesin.py` | Pencarian teks dan gambar, koreksi typo |
 | `doksli/gambar.py` | Stiker, perceptual hash, OCR |
 | `doksli/evaluasi.py` | Precision@k, Recall@k, F1@k, MAP, MRR |
-| `doksli/data.py` | CSV, SQLite, data contoh |
+| `doksli/data.py` | CSV dan SQLite |
 | `static/` | Antarmuka |
 | `tests/test_app.py` | Uji kesamaan hasil dengan notebook |

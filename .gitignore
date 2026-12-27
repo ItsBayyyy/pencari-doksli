@@ -2,8 +2,5 @@
 .env
 __pycache__/
 
-# Data buatan pengguna
-data/stiker/
-data/stiker.db
-data/terhapus/
-data/meme_bertext/
+# Koleksi lokal: foto, stiker, dan database. Isi awalnya dibuat dengan isi_imgflip.py
+data/

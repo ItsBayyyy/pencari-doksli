@@ -9,6 +9,9 @@ _stemmer = StemmerFactory().create_stemmer()
 STOPWORDS = set(StopWordRemoverFactory().get_stop_words())
 # Kata yang sering jadi inti meme tidak dibuang.
 STOPWORDS -= {"kamu", "aku", "apa", "gimana", "kenapa", "serius", "jangan", "mau", "bisa", "pulang"}
+# Tambahan versi web: tanpa ini, "bapak", "saling tunjuk", dan "minta" tidak menemukan apa pun.
+KATA_INTI = {"bapak", "tunjuk", "menunjuk", "minta"}
+STOPWORDS -= KATA_INTI
 
 KAMUS_SLANG = {
     "gk": "gak", "ga": "gak", "nggak": "gak", "ngga": "gak", "engga": "gak", "enggak": "gak",

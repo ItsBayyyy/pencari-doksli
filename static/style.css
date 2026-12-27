@@ -76,6 +76,8 @@ main > section > h1 { margin-bottom: 32px; }
 .saring-kanan { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; }
 .saring .centang { align-items: center; font-size: .9375rem; }
 .saring .centang input { margin: 0; }
+.teratas { margin: -10px 0 14px; font-size: .9375rem; }
+.lagi { display: flex; margin: 32px auto 0; }
 .hasil-jenis + .hasil-jenis { margin-top: 48px; }
 .hasil-jenis h3 { margin-bottom: 14px; font-size: 1rem; font-weight: 600; }
 .kisi { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 32px 20px; }

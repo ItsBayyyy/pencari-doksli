@@ -114,6 +114,12 @@ def berkas_terkunci(*_):
     return JSONResponse({"detail": "Berkas data sedang dipakai program lain, misalnya data.csv terbuka di Excel. Tutup dulu, lalu coba lagi."}, 503)
 
 
+@app.get("/api/unggulan")
+def api_unggulan():
+    """Doksli dan stiker yang tampil lebih dulu di beranda; yang sudah dihapus dilewati."""
+    return [{"id": i, **mesin.docs[i]} for i in data.muat_unggulan() if i in mesin.docs]
+
+
 @app.post("/api/doksli", status_code=201)
 def api_tambah_doksli(file: UploadFile, isian: dict = Depends(isian_doksli), tetap: bool = Form(False)):
     img, format_asal = baca_unggahan(file)
