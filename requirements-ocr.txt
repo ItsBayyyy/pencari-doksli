@@ -1,0 +1,3 @@
+# Opsional: membaca teks pada gambar (unduhan besar karena memakai PyTorch)
+easyocr>=1.7
+certifi

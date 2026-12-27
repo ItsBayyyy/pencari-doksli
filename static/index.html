@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pencari Doksli</title>
+  <meta name="description" content="Ketik teks yang ada di meme, dapatkan gambar aslinya tanpa teks.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none' stroke='%23888' stroke-width='4' stroke-linecap='round'%3E%3Ccircle cx='14' cy='14' r='9'/%3E%3Cpath d='m21 21 7 7'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/static/style.css">
+  <script src="/static/app.js" defer></script>
+</head>
+<body>
+  <a class="lewati" href="#isi">Langsung ke isi</a>
+  <header class="kepala">
+    <a class="merek" href="/" data-rute>Pencari Doksli</a>
+    <nav aria-label="Utama">
+      <a href="/" data-rute>Cari</a>
+      <a href="/buat" data-rute>Buat stiker</a>
+      <a href="/koleksi" data-rute>Koleksi</a>
+      <a href="/evaluasi" data-rute>Evaluasi</a>
+    </nav>
+  </header>
+
+  <main id="isi" tabindex="-1">
+    <section id="hal-cari" hidden>
+      <div class="pencarian">
+        <h1 id="judul-cari">Cari gambar asli meme, tanpa teks</h1>
+        <form id="form-cari" role="search">
+          <div class="kotak">
+            <svg class="ikon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16.5 16.5 4.5 4.5"/></svg>
+            <input id="q" type="text" maxlength="200" autocomplete="off" spellcheck="false" enterkeyhint="search"
+              placeholder="Ketik teks yang ada di meme" aria-label="Teks yang ada di meme"
+              role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="saran">
+            <button type="button" id="hapus-q" class="tombol-ikon" aria-label="Hapus pencarian" hidden>
+              <svg class="ikon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+            </button>
+            <button type="button" id="pilih-gambar" class="tombol-ikon" aria-label="Cari dengan gambar" title="Cari dengan gambar">
+              <svg class="ikon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="m4 18 5.5-5 3.5 3 3-2.5 5 4"/></svg>
+            </button>
+          </div>
+          <ul id="saran" role="listbox" aria-label="Saran" hidden></ul>
+          <input id="berkas" type="file" accept="image/*" hidden>
+        </form>
+        <p class="bantuan" id="bantuan-cari">Punya stikernya tapi tidak ingat teksnya? <button type="button" class="tautan" id="pilih-gambar-2">Unggah</button>, seret, atau tempel gambarnya di sini.</p>
+      </div>
+      <div id="hasil"></div>
+    </section>
+
+    <section id="hal-buat" hidden>
+      <h1 id="judul-buat">Buat stiker</h1>
+      <div id="studio-kosong"></div>
+      <form id="form-stiker" class="studio">
+        <div class="pratinjau">
+          <div class="bingkai"><img id="img-preview" alt="Pratinjau stiker" width="512" height="512"></div>
+          <p id="galat-preview" class="galat" role="alert"></p>
+        </div>
+        <div class="kendali">
+          <fieldset>
+            <legend>Gambar</legend>
+            <div id="pilih-doksli" class="strip"></div>
+          </fieldset>
+          <div class="medan">
+            <label for="teks">Teks</label>
+            <input id="teks" type="text" maxlength="120" autocomplete="off" placeholder="otw gaes" aria-describedby="galat-teks">
+            <p id="galat-teks" class="galat" role="alert"></p>
+          </div>
+          <fieldset>
+            <legend>Posisi teks</legend>
+            <div class="segmen">
+              <label><input type="radio" name="posisi" value="atas"><span>Atas</span></label>
+              <label><input type="radio" name="posisi" value="bawah" checked><span>Bawah</span></label>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>Efek burik</legend>
+            <div class="segmen">
+              <label><input type="radio" name="kualitas" value="1" checked><span>Tidak</span></label>
+              <label><input type="radio" name="kualitas" value="2"><span>Sedikit</span></label>
+              <label><input type="radio" name="kualitas" value="3"><span>Burik</span></label>
+              <label><input type="radio" name="kualitas" value="4"><span>Parah</span></label>
+            </div>
+          </fieldset>
+          <div class="medan">
+            <div class="baris-label"><label for="blur">Blur</label><output id="nilai-blur" for="blur">0</output></div>
+            <input id="blur" type="range" min="0" max="10" value="0">
+          </div>
+          <label class="centang"><input id="publik" type="checkbox" checked>
+            <span>Tampilkan di koleksi<small>Orang lain bisa menemukan stiker ini lewat teksnya.</small></span></label>
+          <div id="format-studio"></div>
+          <button class="tombol utama" id="simpan">Simpan dan unduh</button>
+          <p id="status-stiker" role="status"></p>
+        </div>
+      </form>
+    </section>
+
+    <section id="hal-koleksi" hidden>
+      <div class="bilah kepala-hal"><h1>Koleksi</h1><a href="/terhapus" class="tautan" data-rute>Terhapus</a></div>
+      <div id="koleksi"></div>
+    </section>
+
+    <section id="hal-terhapus" hidden>
+      <div class="bilah kepala-hal"><h1>Terhapus</h1><a href="/koleksi" class="tautan" data-rute>Kembali ke koleksi</a></div>
+      <p id="status-terhapus" role="status"></p>
+      <div id="terhapus"></div>
+    </section>
+
+    <section id="hal-tambah" hidden>
+      <h1 id="judul-tambah">Tambah gambar</h1>
+      <form id="form-tambah" class="studio" novalidate>
+        <div class="pratinjau">
+          <button type="button" id="pilih-baru" class="bingkai unggah" aria-describedby="galat-berkas">
+            <img id="img-baru" alt="Gambar yang akan ditambahkan" hidden>
+            <span id="ajakan-baru"><strong>Pilih gambar</strong>Bisa juga diseret atau ditempel di sini. Gunakan gambar yang belum ada teksnya.</span>
+          </button>
+          <button type="button" id="ganti-baru" class="tautan" hidden>Ganti gambar</button>
+          <p id="galat-berkas" class="galat" role="alert"></p>
+          <input id="berkas-baru" type="file" accept="image/*" hidden>
+        </div>
+        <div class="kendali">
+          <div class="medan">
+            <label for="nama">Nama meme</label>
+            <input id="nama" name="nama" type="text" maxlength="80" autocomplete="off" required aria-describedby="galat-nama">
+            <p id="galat-nama" class="galat" role="alert"></p>
+          </div>
+          <div class="medan">
+            <label for="teks-meme">Teks yang biasa dipakai</label>
+            <textarea id="teks-meme" name="teks_meme" rows="4" maxlength="2000" aria-describedby="ket-teks"></textarea>
+            <p id="ket-teks" class="ket">Satu teks per baris. Semakin lengkap, semakin mudah ditemukan.</p>
+          </div>
+          <div class="medan">
+            <label for="tag">Tag (opsional)</label>
+            <input id="tag" name="tag" type="text" maxlength="200" autocomplete="off" aria-describedby="ket-tag">
+            <p id="ket-tag" class="ket">Pisahkan dengan koma, misalnya kucing, bingung.</p>
+          </div>
+          <div class="medan">
+            <label for="deskripsi">Deskripsi gambar (opsional)</label>
+            <input id="deskripsi" name="deskripsi" type="text" maxlength="300" autocomplete="off">
+          </div>
+          <button class="tombol utama" id="simpan-baru">Tambahkan ke koleksi</button>
+          <div id="status-tambah" role="status"></div>
+        </div>
+      </form>
+    </section>
+
+    <section id="hal-evaluasi" hidden>
+      <h1>Evaluasi</h1>
+      <div id="evaluasi"></div>
+    </section>
+  </main>
+
+  <dialog id="rincian" aria-labelledby="rincian-judul"></dialog>
+  <div id="lepas" hidden><p id="teks-lepas"></p></div>
+  <div id="pengumuman" class="tersembunyi" aria-live="polite"></div>
+</body>
+</html>
